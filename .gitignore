@@ -1,0 +1,29 @@
+
+# SiltShuffle raw data and regenerable working results
+/OutputImages/
+/marshAreaDigitization/
+/WV2_AGB_WDRVI_masked.tif
+/data/raw/
+/data/interim/
+/results/
+/outputs/
+*.tif
+*.tiff
+*.ovr
+*.aux.xml
+*.tfw
+*.zip
+/SiltShuffle_checkpoint/
+
+# Python and local files
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+._*
+.env
+.env.*

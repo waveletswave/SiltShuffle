@@ -1,0 +1,19 @@
+{
+  "source_audit_bundle": "audit_return.zip",
+  "source_audit_bundle_sha256": "3f54b1f078aeb9f93bf015b2c308a623b5d86a3edafdfca69242307dd45c6fa7",
+  "audit_version": "0.1.0",
+  "created_utc": "2026-11-05T23:38:04.175354+00:00",
+  "original_local_run_folder": "results/00_audit_20261105T233754_918022Z",
+  "options": {
+    "full_stats": false,
+    "sha256": false,
+    "no_plots": false,
+    "label": ""
+  },
+  "script_sha256": {
+    "audit_marsh.py": "b6a493d44d2056b28c503e2df33d637920759380cfd4398d48ce1ae3c2f2a249",
+    "vector_audit.py": "7721467d65f9ee6f3fc0c3ae49cc5a18e97e398a975f7f6da66e5b098b215b4c"
+  },
+  "source_data_included": false,
+  "snapshot_note": "Selected original CSV/PNG outputs plus reviewed findings and environment. Full source audit.json is retained locally."
+}
