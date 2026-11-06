@@ -1,0 +1,46 @@
+{
+  "source_dataset": "marshAreaPolygon",
+  "source_fid_zero_based": 69,
+  "vector_area_m2": 96969.8480276505,
+  "perimeter_m": 2815.8436066904706,
+  "bounds": [
+    668962.0012759729,
+    3686459.623332748,
+    669387.6960005886,
+    3686907.098306368
+  ],
+  "centroid_xy": [
+    669181.7876471923,
+    3686655.4514272306
+  ],
+  "holes": 0,
+  "source_valid": true,
+  "union_component_symdiff_m2": 0.0,
+  "distance_from_full_extent_m": 2392.4490180194844,
+  "contacting_source_features": [],
+  "variant_matches": [
+    {
+      "dataset": "marshAreaPolygonSmall",
+      "source_fid_zero_based": 48,
+      "symdiff_area_m2": 0.0,
+      "hausdorff_distance_m": 0.0,
+      "repaired_union_part_index_zero_based": 0
+    },
+    {
+      "dataset": "marshAreaPolygonMerge",
+      "source_fid_zero_based": 0,
+      "symdiff_area_m2": 0.0,
+      "hausdorff_distance_m": 3.8133792938103896e-09,
+      "repaired_union_part_index_zero_based": 88
+    },
+    {
+      "dataset": "marshAreaPolygonMergeSmaller",
+      "source_fid_zero_based": 0,
+      "symdiff_area_m2": 0.0,
+      "hausdorff_distance_m": 3.8133792938103896e-09,
+      "repaired_union_part_index_zero_based": 88
+    }
+  ],
+  "selection": "Reviewed computational pilot: valid source polygon, standalone mapped component, stable across versions, interior to mapped extent. Not a confirmed physical basin or representative sample.",
+  "distance_definition": "Euclidean distance from sampled interior cell centres to all rings of this mapped polygon; boundary meaning not verified as tidal channel banks."
+}

@@ -1,0 +1,128 @@
+{
+  "coordinate_units_assumed": "metres; caller supplies a metric projected CRS",
+  "feature_count": 781,
+  "valid_count": 781,
+  "closed_count": 1,
+  "open_count": 780,
+  "ring_count": 1,
+  "simple_count": 685,
+  "non_simple_count": 96,
+  "vertex_count": 329554,
+  "two_vertex_feature_count": 101,
+  "exact_duplicate_feature_count": 0,
+  "exact_duplicate_groups": [],
+  "duplicate_definition": "Extra features beyond one representative per normalized-WKB group; direction ignored.",
+  "axis_aligned_rectangle_features": [
+    {
+      "fid": 763,
+      "bounds": [
+        664343.9991702754,
+        3679677.5833974164,
+        672472.0154336393,
+        3694647.738351222
+      ],
+      "coordinates": [
+        [
+          664343.9991702754,
+          3694647.738351222
+        ],
+        [
+          664343.9991702754,
+          3679677.5833974164
+        ],
+        [
+          672472.0154336393,
+          3679677.5833974164
+        ],
+        [
+          672472.0154336393,
+          3694647.738351222
+        ],
+        [
+          664343.9991702754,
+          3694647.738351222
+        ]
+      ],
+      "length_m": 46196.342434339225,
+      "enclosed_area_m2": 121677662.92961037,
+      "strictly_surrounds_full_union": true,
+      "physical_role": "unverified"
+    }
+  ],
+  "frame_candidates": [
+    {
+      "fid": 763,
+      "bounds": [
+        664343.9991702754,
+        3679677.5833974164,
+        672472.0154336393,
+        3694647.738351222
+      ],
+      "coordinates": [
+        [
+          664343.9991702754,
+          3694647.738351222
+        ],
+        [
+          664343.9991702754,
+          3679677.5833974164
+        ],
+        [
+          672472.0154336393,
+          3679677.5833974164
+        ],
+        [
+          672472.0154336393,
+          3694647.738351222
+        ],
+        [
+          664343.9991702754,
+          3694647.738351222
+        ]
+      ],
+      "length_m": 46196.342434339225,
+      "enclosed_area_m2": 121677662.92961037,
+      "strictly_surrounds_full_union": true,
+      "physical_role": "unverified"
+    }
+  ],
+  "excluded_frame_candidate_fids": [
+    763
+  ],
+  "frame_note": "Candidates strictly surround the polygon union. Their exclusion is diagnostic only; artificial origin is not proved by geometry.",
+  "sum_length_m": 705122.2451965224,
+  "excluded_frame_sum_length_m": 46196.342434339225,
+  "retained_sum_length_m": 658925.9027621832,
+  "retained_unique_noded_length_m": 658924.6592180267,
+  "retained_sum_minus_unique_length_m": 1.2435441565467045,
+  "full_union_boundary_length_m": 659798.6799098897,
+  "exact_coordinate_common_length_m": 654787.5178820716,
+  "precision_comparisons": [
+    {
+      "precision_grid_m": 0.001,
+      "retained_unique_line_length_m": 658924.5116009557,
+      "polygon_union_boundary_length_m": 659798.7352148995,
+      "common_length_m": 653770.4623801888,
+      "line_common_fraction": 0.9921780884911316,
+      "boundary_common_fraction": 0.9908634671257026
+    },
+    {
+      "precision_grid_m": 0.01,
+      "retained_unique_line_length_m": 658926.8795362306,
+      "polygon_union_boundary_length_m": 659794.5943516068,
+      "common_length_m": 653717.4613051229,
+      "line_common_fraction": 0.9920940875340005,
+      "boundary_common_fraction": 0.9907893561139949
+    },
+    {
+      "precision_grid_m": 0.1,
+      "retained_unique_line_length_m": 659130.0043513299,
+      "polygon_union_boundary_length_m": 659919.4073675222,
+      "common_length_m": 653776.313366398,
+      "line_common_fraction": 0.9918776402991992,
+      "boundary_common_fraction": 0.9906911451117499
+    }
+  ],
+  "precision_note": "Diagnostic only: line and polygon coordinates are separately snapped to each common metric precision grid before overlay. Source geometries are unchanged; snapping is not a bank repair or a positional-accuracy estimate.",
+  "interpretation": "Overlap identifies shared boundary linework. It does not establish channel-centerline length, bank identity, hydraulic connectivity, or drainage density."
+}

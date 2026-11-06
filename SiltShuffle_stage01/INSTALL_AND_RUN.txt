@@ -1,0 +1,41 @@
+SiltShuffle Stage 01 delivery
+
+本次真实数据分析已经完成。压缩包包含结果，不必重跑才能查看。
+
+在 Mac 项目目录解压（-n 保留已有文件）：
+
+cd /Users/benthosyy/Desktop/NEXRAD/SiltShuffle
+unzip -n ~/Downloads/SiltShuffle_stage01_v0.1.0.zip
+
+新增目录：
+SiltShuffle_stage01/              脚本、说明、依赖和测试
+reports/stage01_geometry/         检查图、表格、英文结果说明和运行记录
+results/01_geometry_review/       完整计算输出，包括 GeoPackage 和 GeoTIFF
+
+优先查看：
+reports/stage01_geometry/geometry_versions.png
+reports/stage01_geometry/pilot_boundary_distance.png
+reports/stage01_geometry/findings.md
+
+本次距离仅为“到已绘制多边形边界的距离”，尚未核实所有边界的潮汐岸线含义。
+本次未计算 S、q、沉积速率、排水密度或植被关联。FID 69 是从 0 开始的文件要素
+序号，与原始 Id 字段不同。完整多边形面积不是已获确认的物理分析域。
+
+若需要在本机复现：
+
+python -m pip install -r SiltShuffle_stage01/requirements.txt
+python SiltShuffle_stage01/inspect_geometry.py --source marshAreaDigitization
+
+测试：
+
+python -m unittest discover -s SiltShuffle_stage01 -p 'test_*.py' -v
+
+如果之后提交这一阶段，明确添加脚本与报告即可：
+
+git add SiltShuffle_stage01 reports/stage01_geometry
+git diff --cached --stat
+git commit -m "Compare mapped geometry and add boundary-distance pilot"
+git push
+
+现有 .gitignore 会忽略 results/ 下的 GeoPackage、GeoTIFF 等完整空间输出。
+本包没有覆盖 Stage 00、项目根 README 或原始数据，也没有自动提交或推送 Git。

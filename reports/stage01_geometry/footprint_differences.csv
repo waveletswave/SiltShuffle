@@ -1,0 +1,4 @@
+dataset,full_minus_variant_m2,variant_minus_full_m2,sum_directional_difference_m2,full_minus_variant_percent
+marshAreaPolygonSmall,6529205.8044964,0.0,6529205.8044964,21.28354717563103
+marshAreaPolygonMerge,0.0,9.039030624424836e-06,9.039030624424836e-06,0.0
+marshAreaPolygonMergeSmaller,0.0,9.039030624424836e-06,9.039030624424836e-06,0.0

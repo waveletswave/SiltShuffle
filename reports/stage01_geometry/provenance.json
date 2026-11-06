@@ -1,0 +1,126 @@
+{
+  "version": "0.1.0",
+  "created_utc": "2026-11-06T00:11:50.347321+00:00",
+  "elapsed_seconds": 151.16520287599997,
+  "source_directory_name": "marshAreaDigitization",
+  "source_sha256": {
+    "marshAreaLine.dbf": "c1d87dd4c1ab9d2d6fafbd0f2db96b7ed5c2d5c6902a010a5dcd035e4bdb654e",
+    "marshAreaLine.prj": "bfd9a4a3984ccab9b3f2809ddebc4eeb398a2be2aabf170d7478b8d1571cb71c",
+    "marshAreaLine.sbn": "f2dab9b541e6344114758f6e1d7915dacbd58567eec234722d031be9bd68b5ea",
+    "marshAreaLine.sbx": "9d284280b23905297a4ee8ecde5dab24c6c280ceab9ee5e89c4f9e0988cd2270",
+    "marshAreaLine.shp": "3bd649d683a55664d04438a55536d7d572a4f0729ff44fe96ffa3fd05d74d062",
+    "marshAreaLine.shx": "37c1f6851d4b82f85f6a33b1ef3d20b6af15297be3a751269b3f713b378d7011",
+    "marshAreaPolygon.dbf": "fa15fafdb65c221d87f6755955b78450941a92846600bdc7dc94a7622a29a810",
+    "marshAreaPolygon.ebb": "603a10f42ea830ea2b223d6b7ef62cdbfd69a12d647deea61ce6ffb626df742c",
+    "marshAreaPolygon.ed1": "a0e8db23def4dcfccf61d795af5d3c84ade846c548067f9ac07ef6b3e1720336",
+    "marshAreaPolygon.eq1": "ec2608053d8cd2a61fd0ffd393b1266d737146900c7f732e87efa8074c663a44",
+    "marshAreaPolygon.prj": "bfd9a4a3984ccab9b3f2809ddebc4eeb398a2be2aabf170d7478b8d1571cb71c",
+    "marshAreaPolygon.sbn": "79b7b1586d1a8d5872fabbcd1cba83be0ca6418b167ef34316e89cb85d79b6e3",
+    "marshAreaPolygon.sbx": "6adbfa3a916b0963781170ad1662052248164d2d552ac911d87260ca4cf27e96",
+    "marshAreaPolygon.shp": "c578dd774651e0ff140d855b60f4e4bb91807656c8213ea362cdbe36c30635dd",
+    "marshAreaPolygon.shp.qtr": "c38c2d363feeb08212903ad6db0f832b07c7c85959ad238681281711f1633abb",
+    "marshAreaPolygon.shp.xml": "c3330943d145eb94860d219dc2c7d93eaef61320ca953f71f948a2b6d835e66d",
+    "marshAreaPolygon.shx": "c6d8b695b508700e23cf5b6ac28cfb7106b0ae798c965de346ec5adf65603e97",
+    "marshAreaPolygonMerge.dbf": "4f8c597112acb960e637626468e985c8405a66a636ed770fea737a85f8209ea4",
+    "marshAreaPolygonMerge.prj": "bfd9a4a3984ccab9b3f2809ddebc4eeb398a2be2aabf170d7478b8d1571cb71c",
+    "marshAreaPolygonMerge.sbn": "e0650e2e57c42e38067a0f3462225ad89e9780c6280ae290e50aef99de2c8f9f",
+    "marshAreaPolygonMerge.sbx": "3b2141a27d3deba942173e425c0f04d297b6bcf410a990b2fe00fc26cfb417ee",
+    "marshAreaPolygonMerge.shp": "18e498760cdbdca611cff80b62ef3cced9ef4e948df8d1460615bf24c9af2e68",
+    "marshAreaPolygonMerge.shp.xml": "187b82fd64d953567c982d3e8d85710c2dd8c9b6da7e8608ef253a3355205a95",
+    "marshAreaPolygonMerge.shx": "81a5e5eda232b13cefb3be5dec149461410e0d6ae375d9f391816bf6f17e44c1",
+    "marshAreaPolygonMergeSmaller.dbf": "4f8c597112acb960e637626468e985c8405a66a636ed770fea737a85f8209ea4",
+    "marshAreaPolygonMergeSmaller.prj": "bfd9a4a3984ccab9b3f2809ddebc4eeb398a2be2aabf170d7478b8d1571cb71c",
+    "marshAreaPolygonMergeSmaller.sbn": "e0650e2e57c42e38067a0f3462225ad89e9780c6280ae290e50aef99de2c8f9f",
+    "marshAreaPolygonMergeSmaller.sbx": "3b2141a27d3deba942173e425c0f04d297b6bcf410a990b2fe00fc26cfb417ee",
+    "marshAreaPolygonMergeSmaller.shp": "18e498760cdbdca611cff80b62ef3cced9ef4e948df8d1460615bf24c9af2e68",
+    "marshAreaPolygonMergeSmaller.shp.xml": "6562fdc3871a87efeea6d080463f4f001e56eab91273479c8337a4411ca0a5ed",
+    "marshAreaPolygonMergeSmaller.shx": "81a5e5eda232b13cefb3be5dec149461410e0d6ae375d9f391816bf6f17e44c1",
+    "marshAreaPolygonSmall.dbf": "d4bb82061e8e494938788874d85d704506c24e9e28479ae1994bb89fd0d8f3f5",
+    "marshAreaPolygonSmall.prj": "bfd9a4a3984ccab9b3f2809ddebc4eeb398a2be2aabf170d7478b8d1571cb71c",
+    "marshAreaPolygonSmall.sbn": "1ddd5ce2f157d3011c2ea8ce88db752ce9e1be545b93313d0ad410afd1a0e425",
+    "marshAreaPolygonSmall.sbx": "c5ee046f167dd6c4d2e5b053826d993632792fa31429b32d0ab47ff1a76c0ba7",
+    "marshAreaPolygonSmall.shp": "48e1958a12daf4484314e097aad328e4e95607b49bd90af35dd58498b8b0c460",
+    "marshAreaPolygonSmall.shp.xml": "0b99abab134381dda96977f43e93dbaa305661f64330daf3bc61c0531ca71699",
+    "marshAreaPolygonSmall.shx": "a74263672a41c45542d802e58bea8d2cdfb76f2e2a8841e77c3d56fa0973a961",
+    "marshAreaPolygon_.dbf": "fa15fafdb65c221d87f6755955b78450941a92846600bdc7dc94a7622a29a810",
+    "marshAreaPolygon_.evf": "bf953d5132cce4deccc76559cf42dbd18bf2ef115e21dbdbb9f41fbd6298d3b8"
+  },
+  "source_files_unchanged": true,
+  "script_sha256": {
+    "plot_geometry.py": "8b155eb7793c7942716574fb65e96b5996a9121cf22e5eefe43727edb62448d9",
+    "test_distance_pilot.py": "408ce0a032d9ae7bc89066e5c67de08dabe4dba08fb36d8ae208ea6ad2237281",
+    "inspect_geometry.py": "30ede71c7f8161116e87d3a2dd41cd416408118f107ce662f090d7b3c1cebbb5",
+    "test_linework_checks.py": "1912ecc8ceee0c5d20862991373e1f6c38f43990addcd51db7fae02195154dbe",
+    "linework_checks.py": "e56a101dceb9d4eb08f135b8e8a3ac2e3d5b6de7d57e4c5445d79c45c2294d5e",
+    "distance_pilot.py": "7b06d5504d222658dfda1a4db84ad55f58649f6ec12e284d74f60a6d53769bb8"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+    "GEOS": "3.14.1",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "shapely": "2.2.0",
+      "fiona": "1.10.1",
+      "rasterio": "1.5.2",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.10.8"
+    }
+  },
+  "config": {
+    "pilot_fid_zero_based": 69,
+    "resolutions_m": [
+      0.5,
+      1,
+      2,
+      5
+    ],
+    "crs": "EPSG:32617",
+    "precision_snap_applied_to_derived_geometry": false
+  },
+  "merged_shp_bytes_identical": true,
+  "lineage": [
+    {
+      "metadata_file": "marshAreaPolygon.shp.xml",
+      "tool_name": "FeatureToPolygon",
+      "date": "20240116",
+      "time": "172318",
+      "note": "Source processing command retained in original XML; absolute source-machine paths omitted here."
+    },
+    {
+      "metadata_file": "marshAreaPolygonMerge.shp.xml",
+      "tool_name": "FeatureToPolygon",
+      "date": "20240116",
+      "time": "172318",
+      "note": "Source processing command retained in original XML; absolute source-machine paths omitted here."
+    },
+    {
+      "metadata_file": "marshAreaPolygonMergeSmaller.shp.xml",
+      "tool_name": "FeatureToPolygon",
+      "date": "20240116",
+      "time": "172318",
+      "note": "Source processing command retained in original XML; absolute source-machine paths omitted here."
+    },
+    {
+      "metadata_file": "marshAreaPolygonSmall.shp.xml",
+      "tool_name": "FeatureToPolygon",
+      "date": "20240116",
+      "time": "172318",
+      "note": "Source processing command retained in original XML; absolute source-machine paths omitted here."
+    }
+  ],
+  "limits": [
+    "No tidal-bank classification or physical-basin validation.",
+    "No concentration, deposition, drainage-density control, or vegetation association calculated.",
+    "Raw invalid polygon numeric areas are comparison diagnostics, not validated reference truth.",
+    "Union polygon parts are geometric representations, not hydrologic units."
+  ],
+  "figure_review": "Figure layout and pilot-FID labels corrected and re-rendered after visual inspection; numerical outputs unchanged.",
+  "verification": {
+    "focused_synthetic_tests_passed": 9,
+    "all_saved_gpkg_geometries_valid": true,
+    "raster_crs_units_nodata_and_valid_counts_verified": true,
+    "raster_float32_means_within_m_of_float64_summaries": 1e-05
+  }
+}

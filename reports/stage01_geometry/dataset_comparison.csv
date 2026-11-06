@@ -1,0 +1,5 @@
+dataset,source_features,invalid_source_features,repaired_invalid_features,raw_numeric_area_m2_not_validated,repaired_feature_area_sum_m2,repaired_union_area_m2,union_polygon_parts,union_holes,source_feature_holes,repaired_feature_holes,max_abs_feature_numeric_area_change_m2,method_symdiff_area_sum_m2,lower_dimension_parts
+marshAreaPolygon,257,21,0,30677244.496030837,30677244.496030826,30677244.496030856,191,12,12,72,1.5599653124809265e-08,0.0,0
+marshAreaPolygonSmall,235,15,0,24148038.691534698,24148038.69153471,24148038.691534717,186,11,11,54,7.2177499532699585e-09,0.0,0
+marshAreaPolygonMerge,1,1,0,30677244.496031944,30677244.496032,30677244.496032007,191,12,11,12,5.587935447692871e-08,0.0,0
+marshAreaPolygonMergeSmaller,1,1,0,30677244.496031944,30677244.496032,30677244.496032007,191,12,11,12,5.587935447692871e-08,0.0,0

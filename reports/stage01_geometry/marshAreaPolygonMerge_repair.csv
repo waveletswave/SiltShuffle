@@ -1,0 +1,2 @@
+source_fid_zero_based,source_valid,source_validity_reason,raw_numeric_area_m2_not_validated,repaired_area_m2,numeric_area_change_m2,raw_polygon_parts,repaired_polygon_parts,raw_holes,repaired_holes,lower_dimension_parts,lower_dimension_length_m,method_symdiff_area_m2
+0,False,Ring Self-intersection[669242.217877268 3682705.20137282],30677244.496031944,30677244.496032,5.587935447692871e-08,191,191,11,12,0,0,0.0
