@@ -1,0 +1,143 @@
+{
+  "version": "0.1.0",
+  "created_utc": "2026-11-19T22:45:55.098208+00:00",
+  "elapsed_seconds": 25.05725948500003,
+  "input": {
+    "mode": "recovered_geometry",
+    "path": "recovered_geometry.gpkg:pilot_fid69",
+    "sha256": "30e2429c48ad0f0e865020c4cb6cf82e0efbdcb9b5081c83a261b43b4b8baa4e",
+    "note": "Geometry recovered from Stage 01 geometry_versions.pdf; re-run with --source for authoritative numbers."
+  },
+  "pilot": {
+    "area_m2": 96969.84802374168,
+    "perimeter_m": 2815.8436134341355,
+    "bounds": [
+      668962.0012772083,
+      3686459.623331692,
+      669387.6959980607,
+      3686907.0983046764
+    ],
+    "holes": 0,
+    "vertex_count": 1531
+  },
+  "config": {
+    "resolutions_m": [
+      0.5,
+      1,
+      2,
+      5
+    ],
+    "lambdas": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "q_stars": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "baseline_lambda": 3.0,
+    "baseline_q_star": 0.1,
+    "tolerances_m": [
+      0,
+      0.25,
+      0.5,
+      1,
+      2,
+      5
+    ],
+    "offsets_m": [
+      -1,
+      -0.5,
+      0.5,
+      1
+    ],
+    "flowpath_station_length_m": 5.0,
+    "exceedance": "strict: S_i = #(d > d_i) / N over sampled platform cells",
+    "low_supply": "q < q* (strict)",
+    "connectivity": [
+      4,
+      8
+    ]
+  },
+  "stage01_crosscheck": [
+    {
+      "resolution_m": 0.5,
+      "valid_cells": 387855,
+      "stage01_valid_cells": 387855,
+      "valid_cells_equal": true,
+      "mean_m": 25.141276597514253,
+      "stage01_mean_m": 25.141276724397144,
+      "mean_abs_difference_m": 1.2688289174889178e-07,
+      "max_m": 79.94923979532625,
+      "stage01_max_sampled_m": 79.94923928654399
+    },
+    {
+      "resolution_m": 1,
+      "valid_cells": 96926,
+      "stage01_valid_cells": 96926,
+      "valid_cells_equal": true,
+      "mean_m": 25.151038369118538,
+      "stage01_mean_m": 25.151038496083164,
+      "mean_abs_difference_m": 1.2696462547978626e-07,
+      "max_m": 79.84624196580758,
+      "stage01_max_sampled_m": 79.846242151775
+    },
+    {
+      "resolution_m": 2,
+      "valid_cells": 24256,
+      "stage01_valid_cells": 24256,
+      "valid_cells_equal": true,
+      "mean_m": 25.12565189214152,
+      "stage01_mean_m": 25.12565201746959,
+      "mean_abs_difference_m": 1.253280714763605e-07,
+      "max_m": 79.59038251979861,
+      "stage01_max_sampled_m": 79.5903819975855
+    },
+    {
+      "resolution_m": 5,
+      "valid_cells": 3877,
+      "stage01_valid_cells": 3877,
+      "valid_cells_equal": true,
+      "mean_m": 25.149422240586308,
+      "stage01_mean_m": 25.149422378921457,
+      "mean_abs_difference_m": 1.3833514955763349e-07,
+      "max_m": 79.84624196580758,
+      "stage01_max_sampled_m": 79.846242151775
+    }
+  ],
+  "script_sha256": {
+    "flowpath_variant.py": "03eaf342c834c01f721685174222f6d73a007bff02f256343a3f93a7b68caece",
+    "geometry_grid.py": "4f2315f66461162d571efa5e3b9d3d67e816ff2ae7ea5a078edc0fe36c8e42e2",
+    "plot_supply.py": "0b9a7fd35797a5b84d44640fa9df99ee4e5ac068ec3de854ac6a5689d92398b1",
+    "supply_closure.py": "21c73730eb2bbe817e39cceadc62b5ecf2467188d8ae6c88b42585c0d2e31b0e",
+    "supply_pilot.py": "8f5e62827cf60d551c2df779913a4679736abb34bfa362004f74c0f59bc5ee19",
+    "test_supply_closure.py": "b8ef10968cb29113f8d27fd31233b2b574f925500f3cae34bcd864bd4124240e"
+  },
+  "stage01_dependency_sha256": {
+    "distance_pilot.py": "7b06d5504d222658dfda1a4db84ad55f58649f6ec12e284d74f60a6d53769bb8"
+  },
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.44-fc-v653-x86_64-with-glibc2.39",
+    "GEOS": "3.14.1",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "shapely": "2.2.0",
+      "fiona": "1.10.1",
+      "rasterio": "1.5.2",
+      "pyproj": "3.8.0",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "limits": [
+    "Whole mapped boundary of the candidate treated as sediment source; roles unverified against imagery.",
+    "q is a normalized concentration index under the closure assumptions; not deposition or accretion.",
+    "Parallel controls are equal-area strip layouts; their patch counts depend on the chosen layout.",
+    "Flow-path closure is exploratory and not the planned closure.",
+    "Single 9.7 ha candidate; not representative of NIWB."
+  ]
+}

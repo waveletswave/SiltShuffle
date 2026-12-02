@@ -1,0 +1,68 @@
+SiltShuffle Stage 02 delivery (v0.1.0, 2026-11-19)
+
+本次在试点 FID 69 上第一次计算了 S(d)、q = S^Λ 和低供给斑块，并与面积、
+等效渠道密度相同的平行渠道对照比较。压缩包已包含全部结果，不必重跑即可查看。
+
+重要说明：准备本包的会话无法读取原始 shapefile。几何来自 repo 中已提交的
+Stage 01 geometry_versions.pdf（PDF 内保存了每个顶点，精度约 3e-6 m），
+并已核验：试点面积差 -3.9e-6 m²、周长差 6.7e-6 m；全区并集 191 个部分、
+12 个洞，面积差 0.003 m²；在 0.5/1/2/5 m 网格上逐一复现了 Stage 01 的有效
+像元数，平均距离差 < 1.4e-7 m。正式记录仍应在您的 Mac 上用原始数据重跑一次。
+
+在 Mac 项目目录解压（-n 保留已有文件）：
+
+cd /Users/benthosyy/Desktop/NEXRAD/SiltShuffle
+unzip -n ~/Downloads/SiltShuffle_stage02_v0.1.0.zip
+
+新增目录：
+SiltShuffle_stage02/                    脚本、测试、说明、依赖、tools/
+reports/stage02_supply/                 图、表、英文 findings.md、运行记录
+results/02_supply_recovered_20261119/   完整输出，包括 GeoTIFF（git 忽略）
+results/00_recovered_geometry/          从 PDF 恢复的 GeoPackage 和核验 JSON（git 忽略）
+root_README_status.patch                项目根 README“Current status”的建议更新
+
+优先查看：
+reports/stage02_supply/supply_maps.png          q 图与不同 Λ 的低供给区
+reports/stage02_supply/pilot_vs_parallel.png    试点 vs 平行渠道对照
+reports/stage02_supply/supply_curves.png        S(d) 曲线与低供给区深度
+reports/stage02_supply/closure_structure_check.png  归一化方式的探索性比较
+reports/stage02_supply/findings.md
+results/02_supply_recovered_20261119/slide_figures/   放大字号、无标题的幻灯片用图
+
+主要结果（0.5 m，Λ = 3，q* = 0.10，8 邻域）：
+- 低供给面积比例 46.4%，平均 q = 0.25：这两者由闭合关系本身决定，与几何无关，
+  只作为检验。几何改变的是低供给区“在哪里、从多远开始、多深、是否连成一片”。
+- 试点：q 在距最近岸 23.2 m 处降到 0.1 以下；低供给区 99.8% 连成一个 4.49 ha
+  的核心，最深处超出 q = 0.1 等值线 56.8 m。
+- 平行对照（W = 2A/P = 68.9 m）：d* = 18.5 m，低供给区为 5 条带，每条最深 15.9 m。
+  试点核心深度约为对照的 3.6 倍。对照的条带数取决于布局，深度和 d* 不取决于布局。
+- 对 Λ、q*、网格、4/8 连通、岸线长度尺度和 ±1 m 边界偏移都做了敏感性检验，
+  结论稳定（见 findings.md）。
+- 探索性：若在每条流路内归一化 S，低供给区会沿所有分水线分布（37 个斑块），
+  说明归一化方式本身会影响树枝状与平行网络的对比，需要和 Brad 确认。
+
+用原始数据重跑（正式记录，约 20 秒）：
+
+python -m pip install -r SiltShuffle_stage02/requirements.txt
+python SiltShuffle_stage02/supply_pilot.py --source marshAreaDigitization
+（加 --slide-figures 会同时输出幻灯片用图）
+
+脚本只读打开原始数据，并在运行前后核对 SHA-256；输出写入 results/ 下新的
+时间戳目录，stage01_crosscheck.csv 会与 Stage 01 指标对照。若想复现本包的
+PDF 恢复流程，命令见 SiltShuffle_stage02/README.md。
+
+测试（Stage 01 的 9 个测试也应继续通过）：
+
+python -m unittest discover -s SiltShuffle_stage02 -p 'test_*.py' -v
+python -m unittest discover -s SiltShuffle_stage01 -p 'test_*.py' -v
+
+如果之后提交这一阶段：
+
+git apply root_README_status.patch      # 可选：更新根 README 的状态段落
+git add SiltShuffle_stage02 reports/stage02_supply README.md
+git diff --cached --stat
+git commit -m "Add Stage 02 supply closure pilot and parallel controls"
+git push
+
+现有 .gitignore 会忽略 results/ 下的 GeoPackage、GeoTIFF 等完整空间输出。
+本包没有覆盖 Stage 00/01、项目根 README 或原始数据，也没有自动提交或推送 Git。
