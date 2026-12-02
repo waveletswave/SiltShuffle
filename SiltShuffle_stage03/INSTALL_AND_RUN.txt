@@ -1,0 +1,77 @@
+SiltShuffle Stage 03 第一步交付（v0.1.0, 2026-11-20）
+
+内容：一个可以直接给 Brad 演示的 Jupyter Notebook，回答“细小水道按宽度还是按
+Strahler 级别定义”。Notebook 先在多边形上实现宽度规则，再在三个 1.6 km 试验区
+提取中心线、量宽度、算 Strahler 级别，然后核对每个宽度阈值大致删掉了哪几级水道，
+最后看阈值对闭合式指标（d*、排水密度、低供给斑块）的影响。
+
+重要说明：本包在无法读取原始 shapefile 的会话中生成，用的是 Stage 02 从 PDF 恢复的
+几何（与原始数据面积差 0.003 m²，部分数和洞数相同）。Notebook 会自动检测：
+如果 marshAreaDigitization/marshAreaPolygon.shp 存在，就改用原始数据。
+正式记录请在您的 Mac 上重跑一次。
+
+一、解压（-n 保留已有文件；需要先解压过 Stage 02 的包）
+
+cd /Users/benthosyy/Desktop/NEXRAD/SiltShuffle
+unzip -n ~/Downloads/SiltShuffle_stage03_v0.1.0.zip
+
+新增目录：
+SiltShuffle_stage03/                     Notebook（已执行、含全部输出）、模块、测试、说明
+reports/stage03_width_vs_order/          图、表、英文 findings.md、Notebook 的 HTML 版
+results/03_width_vs_order_20261120/      完整输出，包括 GeoPackage（git 忽略）
+README_stage03_section.md                项目根 README 可粘贴的 Stage 03 状态段落
+
+二、先看什么（给 Brad 看时）
+
+1. 直接用浏览器打开：
+   reports/stage03_width_vs_order/stage03_width_vs_order.html
+   不需要 Python，图和表都在里面。
+2. 或在 Jupyter 中打开 SiltShuffle_stage03/stage03_width_vs_order.ipynb 逐格讲解。
+3. 单独的图在 reports/stage03_width_vs_order/figures/：
+   fig4_zoom_width_vs_order.png   同一块区域：宽度规则 vs Strahler 级别（最直观）
+   fig5_width_by_order.png        三个试验区各级水道的宽度 + Sullivan 2019 的口宽
+   fig6_removal_curves.png        每个宽度阈值删掉各级水道长度的比例
+   fig7_metrics_vs_w.png          d*、排水密度、最大低供给斑块随阈值的变化
+   fig8_low_supply_maps.png       不同方案下的低供给区地图
+4. 在 QGIS 中检查：results/03_width_vs_order_20261120/stage03_network_definition.gpkg
+   centerlines_C / N / S   中心线，属性含 cls（loop/tree）、order、宽度、removed_at_w_m
+   pruned_platform_w5m     5 m 规则下的平台
+   enclosed_water_kept_for_review   各阈值下被保留、待人工核查的封闭水体
+
+三、用原始数据重跑（约 3 分钟）
+
+python -m pip install -r SiltShuffle_stage03/requirements.txt
+jupyter lab SiltShuffle_stage03/stage03_width_vs_order.ipynb
+（菜单 Run → Run All Cells）
+
+不打开 Jupyter 也可以：
+jupyter nbconvert --to notebook --execute --inplace \
+  --ExecutePreprocessor.timeout=1200 SiltShuffle_stage03/stage03_width_vs_order.ipynb
+jupyter nbconvert --to html SiltShuffle_stage03/stage03_width_vs_order.ipynb \
+  --output-dir reports/stage03_width_vs_order
+
+输出写入 results/03_width_vs_order_<日期>/。重跑后第 1 节应显示
+“input: source_shapefile”。所有阈值、试验区位置都在 Notebook 开头的 Settings 格中。
+
+四、测试（11 个合成数据测试）
+
+python -m unittest discover -s SiltShuffle_stage03 -p 'test_*.py' -v
+
+五、如果之后提交这一阶段（results/ 被 git 忽略）
+
+git add SiltShuffle_stage03 reports/stage03_width_vs_order
+git commit -m "Add Stage 03 width-vs-order notebook for channel pruning"
+
+六、主要结果（恢复几何，Λ = 3，q* = 0.1）
+
+- 同一级别在不同区域宽度差别很大：1 级水道中位宽度 S/C/N 为 1.9/2.7/2.9 m，
+  2 级为 2.7/4.7/6.9 m。所以“删掉 1–2 级”在 S 约等于 2–3 m，在 C 约 4–8 m，
+  在 N 约 12–15 m。
+- 级别对小水道的测绘很敏感：如果宽度 < 2 m 的潮沟没有被测绘，C/N/S 剩余树状
+  潮沟中分别有 9%/11%/40% 的长度级别下降；宽度则不受影响。
+- C 区 38% 的中心线长度在环状水道上（岛与岛之间），那里没有 Strahler 级别。
+- C 区：“删 1 级”≈ w 3 m；“删 1–2 级”≈ w 7–8 m（按排水密度和 d* 对等）。
+- 建议：全区统一宽度阈值，主分析 w = 5 m，敏感性 3 m 和 10 m，外加不删（w = 0）。
+- 平均 q 与低供给面积比例不随阈值变化（闭合式本身决定）；d* 从 24.9 m（不删）
+  变为 50.6 m（5 m）和 74.4 m（10 m），低供给斑块也随之合并，最大连通低供给区
+  甚至会换到另一个岛上。所以排列方面的结论必须注明所用阈值。
