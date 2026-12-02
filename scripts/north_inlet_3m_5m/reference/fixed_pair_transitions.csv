@@ -1,0 +1,2 @@
+from_m,to_m,mean_distance_delta_m,pct_distance_increase_gt_1m,pct_distance_decrease_gt_1m,distance_delta_max_m,source_length_lost_km,gained_low_ha,lost_low_ha,common_low_ha,low_jaccard,largest_centroid_separation_m
+3,5,8.828191744501053,35.57591335938896,0.0,207.01233,6.53484857034768,11.742325,11.742325,80.627,0.7744282220097367,763.6729544756816
