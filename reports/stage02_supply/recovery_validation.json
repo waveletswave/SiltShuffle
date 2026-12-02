@@ -1,0 +1,165 @@
+{
+  "pdf": "geometry_versions.pdf",
+  "pdf_sha256": "619c33e78a2b7a51104735b1f2ad882881e67b8b01ba6a060605a433ded75267",
+  "clip_boxes_pt": {
+    "a": [
+      40.746875,
+      116.136,
+      212.6618875929,
+      391.68
+    ],
+    "b": [
+      327.4334684066,
+      116.136,
+      212.6618875929,
+      391.68
+    ],
+    "c": [
+      611.8575990162,
+      286.6396414661,
+      217.1868131868,
+      221.1763585339
+    ]
+  },
+  "panel_c_limits_km": {
+    "x": [
+      3.5345734869883163,
+      4.815123789573205
+    ],
+    "y": [
+      6.031324333803263,
+      7.335397305313032
+    ]
+  },
+  "panel_b_limits_km": {
+    "x": [
+      -0.981121480259113,
+      7.797136084173806
+    ],
+    "y": [
+      -0.9212228007358498,
+      15.246544549374375
+    ]
+  },
+  "panel_c_metres_per_pt": 5.896077592351343,
+  "panel_b_metres_per_pt": 41.27800079174127,
+  "pdf_coordinate_decimals": 6,
+  "pilot_bounds_affine_check": {
+    "scale_x_m_per_pt": 5.896077644474676,
+    "scale_y_m_per_pt": 5.896077600725301,
+    "axis_scale_x_m_per_pt": 5.896077592351343,
+    "axis_scale_y_m_per_pt": 5.896077592352133,
+    "relative_scale_difference_x": 8.840340459670415e-09,
+    "relative_scale_difference_y": 1.4201251286038996e-09
+  },
+  "layers": {
+    "pilot_fid69": {
+      "area_m2": 96969.84802374168,
+      "length_m": 2815.8436134341355,
+      "parts": 1,
+      "holes": 0,
+      "bounds": [
+        668962.0012772083,
+        3686459.623331692,
+        669387.6959980607,
+        3686907.0983046764
+      ],
+      "valid": true,
+      "validity_reason": "Valid Geometry",
+      "vertex_count": 1531,
+      "patches": 1,
+      "patches_individually_valid": true,
+      "make_valid_applied_after_recovery": false,
+      "reference_area_m2": 96969.8480276505,
+      "area_difference_m2": -3.908819053322077e-06,
+      "reference_parts": 1,
+      "reference_holes": 0,
+      "reference_bounds": [
+        668962.0012759729,
+        3686459.623332748,
+        669387.6960005886,
+        3686907.098306368
+      ],
+      "max_abs_bounds_difference_m": 2.5278422981500626e-06,
+      "reference_perimeter_m": 2815.8436066904706,
+      "perimeter_difference_m": 6.743664926034398e-06,
+      "centroid_xy": [
+        669181.7876470394,
+        3686655.4514272506
+      ],
+      "reference_centroid_xy": [
+        669181.7876471923,
+        3686655.4514272306
+      ]
+    },
+    "full_union_panel_c": {
+      "area_m2": 30677244.499318954,
+      "length_m": 659798.6801931072,
+      "parts": 191,
+      "holes": 12,
+      "bounds": [
+        665287.8306383173,
+        3679984.2591995397,
+        671780.1450206938,
+        3694306.1938025528
+      ],
+      "valid": true,
+      "validity_reason": "Valid Geometry",
+      "vertex_count": 329933,
+      "patches": 191,
+      "patches_individually_valid": true,
+      "make_valid_applied_after_recovery": false,
+      "reference_area_m2": 30677244.496030856,
+      "area_difference_m2": 0.0032880976796150208,
+      "reference_parts": 191,
+      "reference_holes": 12
+    },
+    "full_union_panel_b": {
+      "area_m2": 30677244.51026089,
+      "length_m": 659798.6806510696,
+      "parts": 191,
+      "holes": 12,
+      "bounds": [
+        665287.8306223206,
+        3679984.259184896,
+        671780.1450054978,
+        3694306.1937981336
+      ],
+      "valid": true,
+      "validity_reason": "Valid Geometry",
+      "vertex_count": 329933,
+      "patches": 191,
+      "patches_individually_valid": true,
+      "make_valid_applied_after_recovery": false,
+      "reference_area_m2": 30677244.496030856,
+      "area_difference_m2": 0.014230035245418549,
+      "reference_parts": 191,
+      "reference_holes": 12
+    },
+    "small_union_panel_b": {
+      "area_m2": 24148038.702391922,
+      "length_m": 509238.0438603084,
+      "parts": 186,
+      "holes": 11,
+      "bounds": [
+        665572.9341826031,
+        3680861.962562003,
+        671780.1450054978,
+        3694306.1937981336
+      ],
+      "valid": true,
+      "validity_reason": "Valid Geometry",
+      "vertex_count": 244567,
+      "patches": 186,
+      "patches_individually_valid": true,
+      "make_valid_applied_after_recovery": false,
+      "reference_area_m2": 24148038.691534717,
+      "area_difference_m2": 0.010857205837965012,
+      "reference_parts": 186,
+      "reference_holes": 11
+    }
+  },
+  "panel_b_vs_c_full_symdiff_m2": 5.3601680645799465,
+  "pilot_matches_full_component_symdiff_m2": 0.0,
+  "output_gpkg_sha256": "30e2429c48ad0f0e865020c4cb6cf82e0efbdcb9b5081c83a261b43b4b8baa4e"
+}

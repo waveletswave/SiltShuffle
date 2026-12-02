@@ -1,0 +1,5 @@
+case,rule,strip_width_m,n_strips,strip_length_m,area_m2,analytic_d_star_m_baseline,analytic_d_max_m
+parallel_bank_raw,"W = 2A/P, mapped perimeter (primary)",68.87445564171767,5,281.58436134341355,96969.84802374168,18.452882609471065,34.43722782085884
+parallel_bank_tol1m,"W = 2A/P, perimeter after 1 m Douglas-Peucker simplification",70.29538404918117,4,344.8656314186224,96969.84802374168,18.83357854173052,35.14769202459058
+parallel_bank_tol5m,"W = 2A/P, perimeter after 5 m Douglas-Peucker simplification",73.56354918339794,4,329.5444860266005,96969.84802374168,19.70918716916975,36.78177459169897
+parallel_mean_distance,W = 4 x mean pilot distance (same mean distance),100.56510639005701,3,321.4164816691965,96969.84802374168,26.943459451470016,50.282553195028505

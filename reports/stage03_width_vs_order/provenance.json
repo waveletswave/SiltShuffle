@@ -1,0 +1,75 @@
+{
+  "created_utc": "2026-11-20T17:06:40+00:00",
+  "input": {
+    "mode": "recovered_geometry",
+    "path": "recovered_geometry.gpkg:full_union",
+    "note": "Recovered from Stage 01 geometry_versions.pdf; re-run on the source shapefiles for authoritative numbers."
+  },
+  "settings": {
+    "h_m": 0.5,
+    "window_half_m": 800.0,
+    "margin_m": 200.0,
+    "test_areas": {
+      "C": [
+        669181.8,
+        3686655.5
+      ],
+      "N": [
+        668900.0,
+        3690300.0
+      ],
+      "S": [
+        668800.0,
+        3683000.0
+      ]
+    },
+    "speck_m2": 25.0,
+    "spur_aspect": 1.0,
+    "spur_min_len_m": 2.0,
+    "fill_factor": 3.0,
+    "w_network": [
+      0,
+      2,
+      3,
+      5,
+      10,
+      20
+    ],
+    "w_curve": [
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20
+    ],
+    "w_main": 5.0,
+    "w_band": [
+      3.0,
+      10.0
+    ],
+    "lambda": 3.0,
+    "q_star": 0.1
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "shapely": "2.2.0",
+    "networkx": "3.7",
+    "scikit-image": "0.26.0",
+    "rasterio": "1.5.2",
+    "fiona": "1.10.1",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2"
+  },
+  "runtime_s": 184.9
+}

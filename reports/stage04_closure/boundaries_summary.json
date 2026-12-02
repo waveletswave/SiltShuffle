@@ -1,0 +1,55 @@
+{
+  "geometry": "results/01_geometry_review/derived_geometry.gpkg",
+  "dem": "data/interim/SC_DEM_2022_2m_mean.tif",
+  "epsg": 32617,
+  "dem_blocks_ha": [
+    2099.6,
+    117.9
+  ],
+  "east_seeds": [
+    [
+      669940.0,
+      3686069.0
+    ],
+    [
+      670121.0,
+      3687104.0
+    ]
+  ],
+  "east_units_ha": [
+    864.7,
+    8.0
+  ],
+  "domain_rule": "complete 5 m islands with DEM share >= 0.5",
+  "domain_islands": 59,
+  "domain_ha": 1521.9,
+  "platform_in_domain_ha": 1490.1,
+  "platform_in_domain_outside_dem_ha": 124.6,
+  "dem_block_reference_platform_ha": 1416.7,
+  "dem_block_platform_not_in_domain_ha": 51.2,
+  "nw_feature_ha": 12.07,
+  "nw_feature_centroid": [
+    667034,
+    3688799
+  ],
+  "road_segments_kept": 29,
+  "road_segments_rejected": 1,
+  "banks_near_domain_km": 546.06,
+  "outer_envelope_km": 18.38,
+  "non_source_road_bridge_km": 5.22,
+  "non_source_upland_dem_km": 1.92,
+  "non_source_upland_inferred_km": 4.3,
+  "non_source_upland_default_km": 1.95,
+  "outer_edge_water_kept_dem_km": 3.31,
+  "outer_edge_water_kept_inferred_km": 6.89,
+  "thresholds": {
+    "land_min_m": 0.6,
+    "road_p90_min_m": 0.8,
+    "envelope_gap_m": 300.0,
+    "east_unit_width_m": 30.0,
+    "island_width_m": 5.0,
+    "island_min_dem_share": 0.5,
+    "propagate_max_m": 2000.0
+  },
+  "runtime_s": 28.3
+}

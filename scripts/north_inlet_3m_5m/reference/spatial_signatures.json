@@ -1,0 +1,63 @@
+{
+  "bank_fragments_mm_sha256": "8ab3623c09a7fbf05d3889e6981a0318bdabfae0ada22f1b93e4c6202c4cf34a",
+  "rasters": {
+    "C_exchange_roles_3m_5m.tif": {
+      "dtype": "uint8",
+      "nodata": null,
+      "descriptions": [
+        "original_platform",
+        "geometry_role_w3m",
+        "geometry_role_w5m",
+        "original_platform_cell_touched_by_source_w3m",
+        "original_platform_cell_touched_by_source_w5m",
+        "exterior_gap_cell_touched_by_source_w3m",
+        "exterior_gap_cell_touched_by_source_w5m"
+      ],
+      "bands": [
+        "a6d8482091d419cf428e3e9a0713dafc04fe7d0d6c74c4122656742188434218",
+        "e57b1d212f63ec9409953be5238a4a29d7d5ff7a6f8222284b86977ae2110b52",
+        "81d3a5204294a58366e8a0f97617d0e91819b3bab45990c6a36d0e61e57e15d4",
+        "6d0cbaa1941112b829cf43b845bb9e788c420a552c0870415151d760c97a127c",
+        "33c8fddd984814677b8421629b7f34877772dd038b03cd5c787bccd2a420d639",
+        "dbec59950abfdbd6466f20a02895e8d5e3f21aa92796f25449f353beae71348f",
+        "ca9c4253a8fd5931dec95333e9d8920c4a176f58a95178f59d5ef7513870bdff"
+      ]
+    },
+    "C_low_patches_3m_5m.tif": {
+      "dtype": "uint8",
+      "nodata": null,
+      "descriptions": [
+        "fixed_C_supply_class_w3m",
+        "fixed_C_supply_class_w5m"
+      ],
+      "bands": [
+        "1a7bfc3cb9d038edbd1a2824a3e976ea929e5d0c2ebaa3c828004e1d561f7841",
+        "f755480410b16176fb4103cc97f46f3ffdc322ed4ccb9b53986f3883e79e4169"
+      ]
+    },
+    "C_distances_3m_5m.tif": {
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "descriptions": [
+        "distance_to_source_w3m_m",
+        "distance_to_source_w5m_m",
+        "distance_w5m_minus_w3m_m"
+      ],
+      "bands": [
+        "db4e953dd654995929d097eb152b7845e0a38c9521d7501f1fa9de79e0abedc8",
+        "a7a53a4b2058cb3785f1a55e852e916d1e3b57311249a27866da2d33cb7d69c3",
+        "f0e7ceb949e30d6cefc32b1145591d9641fd02de15004e6b96d48cdbf724a5e8"
+      ]
+    }
+  },
+  "images": {
+    "C_central_bank_3m_vs_5m.png": [
+      2730,
+      1543
+    ],
+    "C_3m_5m_fixed_platform.png": [
+      3120,
+      1368
+    ]
+  }
+}
