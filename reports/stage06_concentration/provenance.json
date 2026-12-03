@@ -1,0 +1,251 @@
+{
+  "created_utc": "2026-12-03T06:05:20+00:00",
+  "record_run": {
+    "folder": "results/06_concentration_20261203_local",
+    "finished_utc": "2026-12-03T06:04:41+00:00",
+    "runtime_s": 130.1
+  },
+  "input": {
+    "geometry": {
+      "path": "results/01_geometry_review/derived_geometry.gpkg",
+      "bytes": 18878464,
+      "sha256": "eeb73943233dcb8d71e430aef4771a2e5027e03cba99477d416ebf2497c32325",
+      "layer": "full_union"
+    },
+    "boundaries": {
+      "path": "results/04_boundaries_20261201_local/boundaries.gpkg",
+      "bytes": 7254016,
+      "sha256": "ce4c19bb08d10813900ebf304bf9690756f4795749fe69f1fe0b8ca31c8f0c42"
+    }
+  },
+  "stage04_regression": {
+    "check": {
+      "path": "results/05_deposition_20261202_local/stage04_check.json",
+      "bytes": 4343,
+      "sha256": "215682f95f91e4b247501a7849e312c125d7d830fbc1b3f0e4c3b876e9ad71ec"
+    },
+    "status": "PASS",
+    "created_utc": "2026-12-02T18:57:53+00:00",
+    "rows_compared": 148,
+    "grids_identical": [
+      "grid_w3_distance_m.tif",
+      "grid_w3_island.tif",
+      "grid_w5_distance_m.tif",
+      "grid_w5_island.tif"
+    ],
+    "reference_run": "results/04_closure_20261201_local_v2"
+  },
+  "stage05_regression": {
+    "table": {
+      "path": "reports/stage05_deposition_length/sweep_ws.csv",
+      "bytes": 39342,
+      "sha256": "1b857b7b72b23045f9eff1d06b6c9c40df6dcc3ac0f1a19dfce9c114fce4b59e"
+    },
+    "values_compared": 54,
+    "relative_tolerance": 1e-05,
+    "differences": 0
+  },
+  "settings": {
+    "delta_m": 0.7,
+    "tide_s": 44712.0,
+    "beta": 3.0,
+    "w_s_named_m_per_s": [
+      0.0001,
+      0.00014,
+      0.0002
+    ],
+    "w_s_main_m_per_s": 0.0001,
+    "main_width_m": 3.0,
+    "widths_m": [
+      3.0,
+      5.0
+    ],
+    "bank_length": "polyline",
+    "cell_m": 0.5,
+    "C_levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "percentiles": [
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95
+    ],
+    "distances_m": [
+      10.0,
+      20.0,
+      50.0,
+      100.0
+    ],
+    "deposition_shares": [
+      0.5,
+      0.9
+    ],
+    "island_size_limits_ha": [
+      10.0,
+      100.0
+    ],
+    "check_run": "results/05_deposition_20261202_local"
+  },
+  "replica_check": {
+    "replica": "results/06_concentration_20261203_claude",
+    "compared": 2241,
+    "unit": "rows (metrics, distribution, deposition by distance, islands, islands by size)",
+    "relative_tolerance": 1e-05,
+    "differences": 0,
+    "geometry": "results/00_recovered_geometry/recovered_geometry.gpkg",
+    "boundaries": "results/04_boundaries_20261201/boundaries.gpkg",
+    "check_run": "results/05_deposition_20261202_claude_full",
+    "stage05_regression": {
+      "table": {
+        "path": "reports/stage05_deposition_length/sweep_ws.csv",
+        "bytes": 39342,
+        "sha256": "1b857b7b72b23045f9eff1d06b6c9c40df6dcc3ac0f1a19dfce9c114fce4b59e"
+      },
+      "values_compared": 54,
+      "relative_tolerance": 1e-05,
+      "differences": 0
+    },
+    "runtime_s": 302.9
+  },
+  "code": {
+    "git_base": "117c4c59c2d1d4ad9b2299b3f1cc172aac60e00f",
+    "note": "hashed when this report was built; committed in the same commit as this report",
+    "files": [
+      {
+        "path": "SiltShuffle_stage06/build_stage06_report.py",
+        "bytes": 8831,
+        "sha256": "1e86b4c4b9e67f1ef29ee1c52655382ed2997ce3f842f242abd18ec0b9a1a70b"
+      },
+      {
+        "path": "SiltShuffle_stage06/compare_stage06.py",
+        "bytes": 1715,
+        "sha256": "99bc171e341cce3d9e7a9fd100ecf1c3125af91dd6b033815179cdd9820023b3"
+      },
+      {
+        "path": "SiltShuffle_stage06/concentration.py",
+        "bytes": 16239,
+        "sha256": "bcd65f99cd454f8b54159769619396e35a672c65e7058d6e9df33ec934ae58e9"
+      },
+      {
+        "path": "SiltShuffle_stage06/plot_concentration.py",
+        "bytes": 12407,
+        "sha256": "e23f94a28c7f1a6585bc62251c802d16f2c9213a981493c36ad91113d9338e19"
+      },
+      {
+        "path": "SiltShuffle_stage06/test_stage06.py",
+        "bytes": 7323,
+        "sha256": "071a30101e4bd721b54ccc3ca77aeb1589d52c9db4a1e9364a5aebeec3ad0ea2"
+      },
+      {
+        "path": "SiltShuffle_stage05/bookkeeping.py",
+        "bytes": 11104,
+        "sha256": "ba2b6d05cd78de98e91c8b3cfdb9f3aad85c7720194e73ef926023f877ffad82"
+      },
+      {
+        "path": "SiltShuffle_stage05/deposition_length.py",
+        "bytes": 24665,
+        "sha256": "d01541bb970cdf6855515b8d6e45ce1516c35459c1d3b488903e5ed9e8649fe1"
+      },
+      {
+        "path": "SiltShuffle_stage03/width_pruning.py",
+        "bytes": 9318,
+        "sha256": "bcf5c41a0e1f986c98adaf91aefb25a9b3b50bb625789313ecb3796c0b64bd96"
+      },
+      {
+        "path": "SiltShuffle_stage04/closure_per_island.py",
+        "bytes": 21193,
+        "sha256": "fb744791cb99d625332a2aacefe9d3d6441883c8dfafb1296e0753bc10888b26"
+      },
+      {
+        "path": "SiltShuffle_stage04/make_boundaries.py",
+        "bytes": 16726,
+        "sha256": "f4d0eb6f4b90d3002aba9c95884e218f87b36202d761138a0b10cde1ebd32e3b"
+      },
+      {
+        "path": "SiltShuffle_stage04/compare_runs.py",
+        "bytes": 3126,
+        "sha256": "08bff858fdea1fc14fdb8becbc115c06d4afcd1fc5ad153e47a9c8342d820312"
+      },
+      {
+        "path": "SiltShuffle_stage04/plot_closure.py",
+        "bytes": 12370,
+        "sha256": "dd43ed7e60fafd949f5979ba089ed632151d19bc9103cb29a18281ae604b7b4c"
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.12.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "shapely": "2.2.0",
+    "rasterio": "1.5.2",
+    "fiona": "1.10.1",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.10.8",
+    "GEOS": "3.14.1",
+    "GDAL": "3.12.2",
+    "PROJ": "9.8.1"
+  },
+  "environment_note": "interpreter that built this report; the record run used the same virtual environment",
+  "report_files": [
+    {
+      "path": "reports/stage06_concentration/metrics.csv",
+      "bytes": 3872,
+      "sha256": "658a62fcbdecaa4dc39e90717ea5d10cecd7d21c5e76766e42ff1e965fb2d635"
+    },
+    {
+      "path": "reports/stage06_concentration/distribution.csv",
+      "bytes": 43565,
+      "sha256": "8d2f70466fc071ccacea997f8b7ce29928d5c3b05c9f8bb0130927163916266e"
+    },
+    {
+      "path": "reports/stage06_concentration/deposition_by_distance.csv",
+      "bytes": 22894,
+      "sha256": "8d136fa6dce693e4f5e896b9f8f7bd44dfb2e36f97a9b1be09d4d97c0b5eab24"
+    },
+    {
+      "path": "reports/stage06_concentration/islands.csv",
+      "bytes": 35520,
+      "sha256": "d1d70d56f6bbf49584f66c5e3e352f03c938e469a704d885490eb13686108f63"
+    },
+    {
+      "path": "reports/stage06_concentration/islands_by_size.csv",
+      "bytes": 1742,
+      "sha256": "333b1c1694bd45db3116fac9a17f0724b4dd88198e8b4c06ec437ef66eb0390c"
+    },
+    {
+      "path": "reports/stage06_concentration/concentration_summary.json",
+      "bytes": 3653,
+      "sha256": "0201aa8096f44f9bf19bc9433e059f9c0a20e3d052ee4b28dba2bde79fb26130"
+    },
+    {
+      "path": "reports/stage06_concentration/figures/fig1_concentration_maps.png",
+      "bytes": 1546128,
+      "sha256": "ae28931dacad210265f7386a67bc9ab030a3eec9fb9d890e728ff356ca6d4341"
+    },
+    {
+      "path": "reports/stage06_concentration/figures/fig2_distribution.png",
+      "bytes": 211645,
+      "sha256": "83658e612e30a49339778ffcfa08d48ced6de6951559452009758d2d17644ce8"
+    },
+    {
+      "path": "reports/stage06_concentration/figures/fig3_deposition.png",
+      "bytes": 213431,
+      "sha256": "a7c67b5ff23f72a602d778f06c9896c5ae29fb6fbe495e14056d1c4a14232114"
+    },
+    {
+      "path": "reports/stage06_concentration/figures/fig4_islands.png",
+      "bytes": 91330,
+      "sha256": "1cbc86854ee3db6d1c82f24c4118dcb1d97e8ea3024c55c6079995567e871ff5"
+    }
+  ]
+}
