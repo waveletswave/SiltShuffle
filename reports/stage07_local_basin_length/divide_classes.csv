@@ -1,0 +1,29 @@
+w_m,measure,from_m,to_m,share
+3,"peaks, all",0,5,0.0477162
+3,"peaks, all",5,10,0.0788472
+3,"peaks, all",10,20,0.125748
+3,"peaks, all",20,50,0.221452
+3,"peaks, all",50,100,0.225258
+3,"peaks, all",100,200,0.20745
+3,"peaks, all",200,400,0.0935291
+3,"peaks, interior",0,5,0.0478353
+3,"peaks, interior",5,10,0.0847714
+3,"peaks, interior",10,20,0.133818
+3,"peaks, interior",20,50,0.209507
+3,"peaks, interior",50,100,0.22752
+3,"peaks, interior",100,200,0.204057
+3,"peaks, interior",200,400,0.0924917
+3,divide line,0,5,0.0113878
+3,divide line,5,10,0.0530648
+3,divide line,10,20,0.141493
+3,divide line,20,50,0.328834
+3,divide line,50,100,0.266271
+3,divide line,100,200,0.156801
+3,divide line,200,400,0.0421483
+3,"divide line, banks facing each other",0,5,0.0379208
+3,"divide line, banks facing each other",5,10,0.0807171
+3,"divide line, banks facing each other",10,20,0.139102
+3,"divide line, banks facing each other",20,50,0.243629
+3,"divide line, banks facing each other",50,100,0.236845
+3,"divide line, banks facing each other",100,200,0.18591
+3,"divide line, banks facing each other",200,400,0.0758764

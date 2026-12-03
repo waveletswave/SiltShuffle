@@ -1,0 +1,157 @@
+{
+  "settings": {
+    "delta_m": 0.7,
+    "tide_s": 44712.0,
+    "beta": 3.0,
+    "width_m": 3.0,
+    "w_s_m_per_s": [
+      5e-05,
+      0.0001,
+      0.00015
+    ],
+    "w_s_main_m_per_s": 0.0001,
+    "bank_length": "polyline",
+    "cell_m": 0.5,
+    "length_grid_m": 1.0,
+    "ray_tolerance_m": 0.5,
+    "ray_resolution_m": 0.25,
+    "divide_jump_m": 5.0,
+    "disc_class_ratio": 1.03,
+    "disc_class_steps_m": [
+      [
+        10.0,
+        0.5
+      ],
+      [
+        30.0,
+        1.0
+      ]
+    ],
+    "disc_reach_allowance_cells": 1.0,
+    "large_island_ha": 100.0,
+    "C_levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "percentiles": [
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95
+    ],
+    "distances_m": [
+      10.0,
+      20.0,
+      50.0,
+      100.0
+    ],
+    "deposition_shares": [
+      0.5,
+      0.9
+    ],
+    "island_size_limits_ha": [
+      10.0,
+      100.0
+    ],
+    "geometry": "results/01_geometry_review/derived_geometry.gpkg",
+    "boundaries": "results/04_boundaries_20261201_local/boundaries.gpkg",
+    "check_run": "results/05_deposition_20261202_local"
+  },
+  "Lambda": {
+    "5e-05": 1.0645714285714287,
+    "0.0001": 2.1291428571428574,
+    "0.00015": 3.193714285714286
+  },
+  "C_floor": {
+    "5e-05": 0.34487562693960977,
+    "0.0001": 0.11893919805698888,
+    "0.00015": 0.041019230497598466
+  },
+  "platform": {
+    "islands": 71,
+    "cells": 59604079,
+    "platform_ha": 1490.101975,
+    "supply_bank_km_polyline": 181.67194881904788,
+    "single_L_m": 82.0215770616408,
+    "L_D_single_main_m": 38.52328498600949,
+    "cells_1m": 14900946,
+    "supply_bank_pieces": 1243308,
+    "share_beyond_single_L": 0.3697772932620937,
+    "share_beyond_single_L_large_islands": 0.32084971902678006
+  },
+  "rays": {
+    "end_at_divide": 0.979558680368347,
+    "end_at_edge": 0.020441319631652917,
+    "end_at_divide_other_bank_beside": 0.3708055850950671,
+    "facing_from_deg": 90.0
+  },
+  "stage04_check": {
+    "created_utc": "2026-12-02T18:57:53+00:00",
+    "rows_compared": 148,
+    "grids_compared": true
+  },
+  "stage06_regression": {
+    "table": {
+      "path": "reports/stage06_concentration/metrics.csv",
+      "bytes": 3872,
+      "sha256": "658a62fcbdecaa4dc39e90717ea5d10cecd7d21c5e76766e42ff1e965fb2d635"
+    },
+    "values_compared": 114,
+    "relative_tolerance": 1e-05,
+    "differences": 0
+  },
+  "uniform_L_check": {
+    "values_compared": 136,
+    "relative_tolerance": 1e-05,
+    "differences": 0
+  },
+  "code": [
+    {
+      "path": "SiltShuffle_stage07/local_basin_length.py",
+      "bytes": 29851,
+      "sha256": "62a73a68f88c0b5a85ec2acc3679b76f66f5c7e563e8056bbd8d11b1fa494723"
+    },
+    {
+      "path": "SiltShuffle_stage07/transects.py",
+      "bytes": 22843,
+      "sha256": "3fa464e331812cedb856b33c84e6bec2668c24fe7d2e4e9f11a456a6b65144d4"
+    },
+    {
+      "path": "SiltShuffle_stage06/concentration.py",
+      "bytes": 16239,
+      "sha256": "bcd65f99cd454f8b54159769619396e35a672c65e7058d6e9df33ec934ae58e9"
+    },
+    {
+      "path": "SiltShuffle_stage05/deposition_length.py",
+      "bytes": 24665,
+      "sha256": "d01541bb970cdf6855515b8d6e45ce1516c35459c1d3b488903e5ed9e8649fe1"
+    },
+    {
+      "path": "SiltShuffle_stage05/bookkeeping.py",
+      "bytes": 11104,
+      "sha256": "ba2b6d05cd78de98e91c8b3cfdb9f3aad85c7720194e73ef926023f877ffad82"
+    },
+    {
+      "path": "SiltShuffle_stage03/width_pruning.py",
+      "bytes": 9318,
+      "sha256": "bcf5c41a0e1f986c98adaf91aefb25a9b3b50bb625789313ecb3796c0b64bd96"
+    },
+    {
+      "path": "SiltShuffle_stage04/closure_per_island.py",
+      "bytes": 21193,
+      "sha256": "fb744791cb99d625332a2aacefe9d3d6441883c8dfafb1296e0753bc10888b26"
+    },
+    {
+      "path": "SiltShuffle_stage04/make_boundaries.py",
+      "bytes": 16726,
+      "sha256": "f4d0eb6f4b90d3002aba9c95884e218f87b36202d761138a0b10cde1ebd32e3b"
+    }
+  ],
+  "runtime_s": 412.3
+}
