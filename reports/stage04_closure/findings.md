@@ -8,9 +8,9 @@ Stage 01 PDF, gave the same 34 boundary values and 148 table rows (relative tole
 
 ## Question
 
-Stage 03 chose a width rule for supply channels (main w = 5 m, sensitivity 3 m). Over the
-DEM-covered northern marsh, how does w change the distance to supply and the arrangement
-of predicted low supply?
+Stage 03 chose a width rule for supply channels; w = 3 m is the main case and 5 m the
+sensitivity case (Brad, 1 Dec). Over the DEM-covered northern marsh, how does w change the
+distance to supply and the arrangement of predicted low supply?
 
 ## Domain and bank roles
 

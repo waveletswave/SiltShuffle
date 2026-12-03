@@ -1,0 +1,174 @@
+{
+  "points": "full",
+  "settings": {
+    "delta_m": 0.7,
+    "tide_s": 44712.0,
+    "beta": 3.0,
+    "w_s_named_m_per_s": [
+      0.0001,
+      0.00014,
+      0.0002
+    ],
+    "w_s_main_m_per_s": 0.00014,
+    "q_star": 0.1,
+    "q_stars": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "main_width_m": 3.0,
+    "widths_m": [
+      3.0,
+      5.0
+    ],
+    "d_q_grid_m": [
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0,
+      110.0,
+      120.0,
+      130.0,
+      140.0,
+      150.0
+    ],
+    "bank_length": "polyline",
+    "cell_m": 0.5,
+    "connectivity": 8,
+    "stage04_lambda": 3.0,
+    "class_limits_q": [
+      0.01,
+      0.1,
+      0.5
+    ],
+    "island_size_limits_ha": [
+      10.0,
+      100.0
+    ],
+    "w_s_sweep_m_per_s": {
+      "from": 0.0001,
+      "to": 0.0002,
+      "values": 51
+    },
+    "geometry": "results/01_geometry_review/derived_geometry.gpkg",
+    "boundaries": "results/04_boundaries_20261201_local/boundaries.gpkg"
+  },
+  "Lambda": {
+    "0.0001": 2.1291428571428574,
+    "0.00014": 2.9808000000000003,
+    "0.0002": 4.258285714285715
+  },
+  "widths": {
+    "w3": {
+      "islands": 71,
+      "cells": 59604079,
+      "platform_ha": 1490.101975,
+      "supply_bank_km_polyline": 181.67194881904788,
+      "supply_bank_km_pieces_x_step": 191.7305,
+      "L_m": 82.0215770616408,
+      "L_m_polyline": 82.0215770616408,
+      "L_m_pieces_x_step": 77.71856720761694,
+      "platform_share_farther_than_L": 0.3697772932620937,
+      "max_distance_m": 388.12506103515625,
+      "stage04_values_reproduced": {
+        "platform_ha": 1490.101975,
+        "supply_bank_km": 191.7305,
+        "mean_d_m": 77.94504368093655,
+        "area_d_gt_50m_ha": 819.387975,
+        "area_d_gt_100m_ha": 437.7764,
+        "area_d_gt_200m_ha": 110.25075
+      }
+    },
+    "w5": {
+      "islands": 59,
+      "cells": 59604079,
+      "platform_ha": 1490.101975,
+      "supply_bank_km_polyline": 142.3337170105651,
+      "supply_bank_km_pieces_x_step": 149.9005,
+      "L_m": 104.69072306243454,
+      "L_m_polyline": 104.69072306243454,
+      "L_m_pieces_x_step": 99.40607102711465,
+      "platform_share_farther_than_L": 0.3699511236470913,
+      "max_distance_m": 490.3655700683594,
+      "stage04_values_reproduced": {
+        "platform_ha": 1490.101975,
+        "supply_bank_km": 149.9005,
+        "mean_d_m": 95.48241294912798,
+        "area_d_gt_50m_ha": 940.281325,
+        "area_d_gt_100m_ha": 578.26375,
+        "area_d_gt_200m_ha": 177.349925
+      }
+    }
+  },
+  "quick_look_check": {
+    "note": "L from pieces x 0.25 m, as in the quick look of 2 Dec (1 m grids)",
+    "w3": {
+      "low_share_b_pct": [
+        36.04319429212219,
+        48.66898119506217,
+        60.5150865597638
+      ],
+      "low_share_b_pct_quick_look": [
+        35.9,
+        48.5,
+        60.4
+      ],
+      "mean_q_b_main": 0.23950832410177336,
+      "mean_q_b_main_quick_look": 0.24
+    },
+    "w5": {
+      "low_share_b_pct": [
+        35.94343098565452,
+        49.003117722865916,
+        60.96076746693796
+      ],
+      "low_share_b_pct_quick_look": [
+        35.7,
+        48.8,
+        60.8
+      ],
+      "mean_q_b_main": 0.23813370775142095,
+      "mean_q_b_main_quick_look": 0.238,
+      "low_share_LD_of_main_width_pct": 57.50792827450618,
+      "low_share_LD_of_main_width_pct_quick_look": 57.3
+    }
+  },
+  "stage04_check": {
+    "created_utc": "2026-12-02T18:57:53+00:00",
+    "rows_compared": 148,
+    "grids_compared": true
+  },
+  "code": [
+    {
+      "path": "SiltShuffle_stage05/deposition_length.py",
+      "bytes": 24665,
+      "sha256": "d01541bb970cdf6855515b8d6e45ce1516c35459c1d3b488903e5ed9e8649fe1"
+    },
+    {
+      "path": "SiltShuffle_stage05/bookkeeping.py",
+      "bytes": 11104,
+      "sha256": "ba2b6d05cd78de98e91c8b3cfdb9f3aad85c7720194e73ef926023f877ffad82"
+    },
+    {
+      "path": "SiltShuffle_stage03/width_pruning.py",
+      "bytes": 9318,
+      "sha256": "bcf5c41a0e1f986c98adaf91aefb25a9b3b50bb625789313ecb3796c0b64bd96"
+    },
+    {
+      "path": "SiltShuffle_stage04/closure_per_island.py",
+      "bytes": 21193,
+      "sha256": "fb744791cb99d625332a2aacefe9d3d6441883c8dfafb1296e0753bc10888b26"
+    },
+    {
+      "path": "SiltShuffle_stage04/make_boundaries.py",
+      "bytes": 16726,
+      "sha256": "f4d0eb6f4b90d3002aba9c95884e218f87b36202d761138a0b10cde1ebd32e3b"
+    }
+  ],
+  "runtime_s": 255.2
+}
