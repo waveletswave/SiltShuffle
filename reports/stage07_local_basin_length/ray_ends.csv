@@ -1,0 +1,11 @@
+w_m,end,share_of_cells,mean_L_m,median_L_m
+3,edge of the platform,0.0204413,162.635,152.503
+3,divide,0.979559,120.623,99.9346
+3,"divide, other bank beside the ray (below 90 deg)",0.370806,99.2118,76.8738
+3,"divide, other bank facing the ray (90 deg or more)",0.608753,133.665,115.79
+3,"divide, 0 to 30 deg",0.0852355,88.7396,69.5876
+3,"divide, 30 to 60 deg",0.13596,89.2746,68.6655
+3,"divide, 60 to 90 deg",0.149611,114.209,90.2698
+3,"divide, 90 to 120 deg",0.174298,117.569,98.9877
+3,"divide, 120 to 150 deg",0.210893,136.212,119.662
+3,"divide, 150 to 180 deg",0.223563,143.811,129.919

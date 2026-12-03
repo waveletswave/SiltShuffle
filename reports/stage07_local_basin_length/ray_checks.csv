@@ -1,0 +1,6 @@
+check,cells,mean_C,median_C,mean_C_main_same_cells,median_C_main_same_cells,mean_L_m,mean_L_main_same_cells_m,share_within_0.5m_of_main,p99_abs_difference_m,share_of_cells
+"reference walk, same rule",50004,0.318352,0.247739,0.31831,0.247711,121.57,121.565,0.99702,0.14867,
+"reference walk, 5 m rule",50004,0.312999,0.241209,0.31831,0.247711,120.019,121.565,0.890609,44.8172,
+tolerance 0.25 m,14900946,0.314571,0.245116,0.318725,0.2485,120.633,121.482,,,
+tolerance 1 m,14900946,0.324262,0.253105,0.318725,0.2485,122.676,121.482,,,
+disc radius below ray length less 0.5 m,14900946,,,,,,,,,1.64419e-05
