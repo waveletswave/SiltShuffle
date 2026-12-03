@@ -84,7 +84,7 @@ removed creeks (bridge cells connect patches but add no area).
 q = S^Λ is the two-dimensional form of the first-flood solution of Lester et al.
 (preprint, SI eq. S14; Φ/Φ0 = (1 − x/L)^(w_s+) in one dimension). Their eq. 7, compared
 with field transects from many marshes (their Fig. 3, one decay length per marsh), is an
-exponential decay Φ ≈ Φ0 exp(−x/L_D) with L_D = ϖL(ε/T)/w_s, ϖ ≈ 3. fig6 applies the
+exponential decay Φ ≈ Φ0 exp(−x/L_D) with L_D = βL(δ/T)/w_s, β ≈ 3. fig6 applies the
 exponential to the same per-island S: with Λ = 3 it marks 23.2 % of every island as low
 supply instead of 46.4 %, and every cell it marks is also low under the power law. With one
 L_D for the whole marsh and absolute distance d, low supply becomes d > L_D ln(1/q*): the

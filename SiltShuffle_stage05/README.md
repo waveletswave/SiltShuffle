@@ -38,8 +38,7 @@ bank roles, distances). Stage 03 and Stage 04 files are imported and not modifie
 | Patches | 8-connected over original and filled cells. A filled cell is low when its own d exceeds the same d_q; it connects patches and adds no area. Areas count original cells only. |
 | Comparison with Stage 04 | At the central cases, every original cell is classed under both closures (strong q ≥ 0.5, moderate 0.1–0.5, low 0.01–0.1, very low q < 0.01): the per-island power law q = S³ of Stage 04, recalculated here, and q = exp(−d / L_D). Shares of the platform with the same low-supply label and the same class, and low-supply shares of the islands smaller than 10 ha, of 10 to 100 ha and of at least 100 ha. |
 
-Symbols. β and δ are the symbols of the preprint (eq. 7 and Table S1). `docs/handoff_20261202.md` and
-the Stage 04 findings show them as ϖ and ε, an artifact of the PDF text layer; the values are the same.
+Symbols. β and δ are the symbols of the preprint (eq. 7 and Table S1).
 
 Bank length. Banks are cut into pieces no longer than 0.25 m (mean 0.236 m). Stage 04 reports bank
 length as the number of pieces times 0.25 m (191.73 and 149.90 km), which is 5.5 % and 5.3 % more than
