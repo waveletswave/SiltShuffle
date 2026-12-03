@@ -1,0 +1,144 @@
+{
+  "settings": {
+    "delta_m": 0.7,
+    "tide_s": 44712.0,
+    "beta": 3.0,
+    "w_s_named_m_per_s": [
+      0.0001,
+      0.00014,
+      0.0002
+    ],
+    "w_s_main_m_per_s": 0.0001,
+    "main_width_m": 3.0,
+    "widths_m": [
+      3.0,
+      5.0
+    ],
+    "bank_length": "polyline",
+    "cell_m": 0.5,
+    "C_levels": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "percentiles": [
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95
+    ],
+    "distances_m": [
+      10.0,
+      20.0,
+      50.0,
+      100.0
+    ],
+    "deposition_shares": [
+      0.5,
+      0.9
+    ],
+    "island_size_limits_ha": [
+      10.0,
+      100.0
+    ],
+    "geometry": "results/01_geometry_review/derived_geometry.gpkg",
+    "boundaries": "results/04_boundaries_20261201_local/boundaries.gpkg",
+    "check_run": "results/05_deposition_20261202_local"
+  },
+  "Lambda": {
+    "0.0001": 2.1291428571428574,
+    "0.00014": 2.9808000000000003,
+    "0.0002": 4.258285714285715
+  },
+  "widths": {
+    "w3": {
+      "islands": 71,
+      "cells": 59604079,
+      "platform_ha": 1490.101975,
+      "supply_bank_km_polyline": 181.67194881904788,
+      "L_m": 82.0215770616408,
+      "mean_distance_m": 77.94504368093655,
+      "max_distance_m": 388.12506103515625,
+      "distance_reached_by_percent_of_platform_m": {
+        "5": 223.6500701904297,
+        "10": 179.31161499023438,
+        "25": 112.44883728027344,
+        "50": 57.83263397216797,
+        "75": 23.898548126220703,
+        "90": 8.576129913330078,
+        "95": 4.165070056915283
+      }
+    },
+    "w5": {
+      "islands": 59,
+      "cells": 59604079,
+      "platform_ha": 1490.101975,
+      "supply_bank_km_polyline": 142.3337170105651,
+      "L_m": 104.69072306243454,
+      "mean_distance_m": 95.48241294912798,
+      "max_distance_m": 490.3655700683594,
+      "distance_reached_by_percent_of_platform_m": {
+        "5": 255.100830078125,
+        "10": 211.9761199951172,
+        "25": 141.14727783203125,
+        "50": 74.7352523803711,
+        "75": 30.937849044799805,
+        "90": 11.01446533203125,
+        "95": 5.3260369300842285
+      }
+    }
+  },
+  "stage04_check": {
+    "created_utc": "2026-12-02T18:57:53+00:00",
+    "rows_compared": 148,
+    "grids_compared": true
+  },
+  "stage05_regression": {
+    "table": {
+      "path": "reports/stage05_deposition_length/sweep_ws.csv",
+      "bytes": 39342,
+      "sha256": "1b857b7b72b23045f9eff1d06b6c9c40df6dcc3ac0f1a19dfce9c114fce4b59e"
+    },
+    "values_compared": 54,
+    "relative_tolerance": 1e-05,
+    "differences": 0
+  },
+  "code": [
+    {
+      "path": "SiltShuffle_stage06/concentration.py",
+      "bytes": 16239,
+      "sha256": "bcd65f99cd454f8b54159769619396e35a672c65e7058d6e9df33ec934ae58e9"
+    },
+    {
+      "path": "SiltShuffle_stage05/deposition_length.py",
+      "bytes": 24665,
+      "sha256": "d01541bb970cdf6855515b8d6e45ce1516c35459c1d3b488903e5ed9e8649fe1"
+    },
+    {
+      "path": "SiltShuffle_stage05/bookkeeping.py",
+      "bytes": 11104,
+      "sha256": "ba2b6d05cd78de98e91c8b3cfdb9f3aad85c7720194e73ef926023f877ffad82"
+    },
+    {
+      "path": "SiltShuffle_stage03/width_pruning.py",
+      "bytes": 9318,
+      "sha256": "bcf5c41a0e1f986c98adaf91aefb25a9b3b50bb625789313ecb3796c0b64bd96"
+    },
+    {
+      "path": "SiltShuffle_stage04/closure_per_island.py",
+      "bytes": 21193,
+      "sha256": "fb744791cb99d625332a2aacefe9d3d6441883c8dfafb1296e0753bc10888b26"
+    },
+    {
+      "path": "SiltShuffle_stage04/make_boundaries.py",
+      "bytes": 16726,
+      "sha256": "f4d0eb6f4b90d3002aba9c95884e218f87b36202d761138a0b10cde1ebd32e3b"
+    }
+  ],
+  "runtime_s": 130.1
+}

@@ -114,7 +114,7 @@ as in Stage 04.
   the marsh lies between them.
 - L = A / P_w is one value for the marsh. L per island or per bank (the local distance to the
   divide) has not been calculated.
-- β = 3 (2 to 4 in the preprint), δ = 0.7 m and T = 12.42 h are taken as given.
+- β = 3 (2 to 3 in the preprint), δ = 0.7 m and T = 12.42 h are taken as given.
 
 ## Open (2 December)
 

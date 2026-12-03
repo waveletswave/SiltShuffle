@@ -44,18 +44,30 @@ Inlet–Winyah Bay, South Carolina).
   [the deposition-length findings](reports/stage05_deposition_length/findings.md). The
   Stage 05 bookkeeping first reproduced the Stage 04 tables and 1 m grids. Run on geometry
   derived from the source shapefiles and reproduced independently.
+- **Stage 06** (2–3 December): the suspended-sediment concentration of Lester et al. over
+  the platform, relative to the concentration at the supply banks, C = Φ/Φ₀ = exp(−d/L_D),
+  with L from the channel density as in Stage 05 and the default settling velocity of the
+  preprint, w_s = 1.0 × 10⁻⁴ m/s (L_D = 38.5 m at 3 m). Mean C is 0.318 and the median
+  0.223; 34.0 % of the platform has C < 0.1. Half of the predicted deposition falls within
+  18 m of a supply bank, on 19.7 % of the platform. When L_D follows the network, the
+  distribution of C is nearly the same at 3 m and 5 m (it is set by Λ); see
+  [the concentration findings](reports/stage06_concentration/findings.md). C is not an
+  absolute concentration, and the predicted deposition is not measured deposition. Run on
+  the state checked by Stage 05, after reproducing the Stage 05 tables, and reproduced
+  independently.
 
-Open (2 December): how the basin length L of Lester et al. should be taken on a channel
-network (one value for the marsh from channel density, as in Stage 05, one per island, or
-the local distance from a bank to its divide); whether L_D follows the network when narrow
-channels are removed; and the channel concentration needed for absolute values.
-Vegetation associations have not been calculated.
+Open (after Stage 06): how the basin length L of Lester et al. should be taken on a channel
+network (one value for the marsh from channel density, as in Stages 05 and 06, one per
+island, or the local distance from a bank to its divide); whether L_D follows the network
+when narrow channels are removed; the tidal amplitude (0.7 m here, half the mean range of
+1.39 m at Oyster Landing; a range of about 1.5 m is also reported); and the channel
+concentration needed for absolute values. Vegetation associations have not been calculated.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `SiltShuffle_stage00/` – `SiltShuffle_stage05/` | Code for each stage with its run instructions and dependency ranges; synthetic tests for Stages 00–03 and 05 |
+| `SiltShuffle_stage00/` – `SiltShuffle_stage06/` | Code for each stage with its run instructions and dependency ranges; synthetic tests for Stages 00–03, 05 and 06 |
 | `reports/` | Committed record of each stage: selected tables, figures, findings and provenance |
 | `scripts/` | Exploratory checks and the synthetic network model ([index](scripts/README.md)) |
 | `docs/` | Work plan of 5 November 2026 and an explainer notebook for S(d) (Chinese) |
@@ -72,10 +84,13 @@ First verify channel banks and complete physical platform units, then calculate
 nearest-channel distance. For a fixed platform, the closure is
 `S(d) = A(distance > d) / A_platform` and `q = S(d)^Lambda`; Stage 04 applies it to
 each island. Stage 05 replaces the per-island normalization with an exponential decay
-over absolute distance, `q = exp(-d / L_D)`. Predicted q is normalized suspended
-concentration under stated assumptions; it is not a measured deposition or accretion
-rate. Equal raster distances must receive equal S values. Vegetation work remains
-conditional on product metadata, overlap and usable elevation information.
+over absolute distance, `q = exp(-d / L_D)`. Stage 06 reports the same quantity as a
+relative concentration, `C = Phi / Phi_0`, at the default settling velocity of Lester et
+al., with the share of the predicted deposition by distance from the supply banks.
+Predicted q is normalized suspended concentration under stated assumptions; it is not a
+measured deposition or accretion rate. Equal raster distances must receive equal S
+values. Vegetation work remains conditional on product metadata, overlap and usable
+elevation information.
 
 ## Run the audit (Stage 00)
 
@@ -94,7 +109,7 @@ snapshot retains selected relative-path metadata and findings, without the
 full embedded source XML or machine-specific absolute paths. It is not a
 byte-for-byte replacement for the original audit bundle.
 
-Later stages: `INSTALL_AND_RUN.txt` (Stages 01–03) or `README.md` (Stages 04–05) in
+Later stages: `INSTALL_AND_RUN.txt` (Stages 01–03) or `README.md` (Stages 04–06) in
 each stage folder.
 
 ## Tests
@@ -105,12 +120,14 @@ python -m unittest discover -s SiltShuffle_stage01 -p 'test_*.py' -v
 python -m unittest discover -s SiltShuffle_stage02 -p 'test_*.py' -v
 python -m unittest discover -s SiltShuffle_stage03 -p 'test_*.py' -v
 python -m unittest discover -s SiltShuffle_stage05 -p 'test_*.py' -v
+python -m unittest discover -s SiltShuffle_stage06 -p 'test_*.py' -v
 ```
 
 The 38 synthetic tests (8, 9, 10 and 11) passed on 1 December 2026 on macOS
 (Python 3.12) and Linux (Python 3.13). Test environments are recorded in
 `tested_environment.txt` where present, and the data-run environments in the
 reports' provenance files. The 17 synthetic tests of Stage 05 passed on 2 December 2026
-in the same two environments. Stage 04 has no synthetic tests yet; it is checked by an
-independent re-run (`SiltShuffle_stage04/compare_runs.py`, `build_report.py`) and is
-recalculated by Stage 05 before it runs (`SiltShuffle_stage05/check_stage04.py`).
+in the same two environments, and the 11 of Stage 06 on 2–3 December. Stage 04 has no
+synthetic tests yet; it is checked by an independent re-run
+(`SiltShuffle_stage04/compare_runs.py`, `build_report.py`) and is recalculated by
+Stage 05 before it runs (`SiltShuffle_stage05/check_stage04.py`).
