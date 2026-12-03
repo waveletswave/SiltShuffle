@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-12-02T18:57:53+00:00",
+  "tables": {
+    "reference": "reports/stage04_closure",
+    "rows_compared": 148,
+    "rows_expected": 148,
+    "relative_tolerance": 1e-05,
+    "differences": 0,
+    "first_differences": [],
+    "reference_files": [
+      {
+        "path": "reports/stage04_closure/metrics.csv",
+        "bytes": 3252,
+        "sha256": "3ae9499ad98bc49748765abf7d276e5bb9073a44fab63ad78e76a1daa971c1e0"
+      },
+      {
+        "path": "reports/stage04_closure/islands_w3.csv",
+        "bytes": 4670,
+        "sha256": "62f0922505f67e4c74520471e46e74303225240167da82cac435a0b7badeea62"
+      },
+      {
+        "path": "reports/stage04_closure/islands_w5.csv",
+        "bytes": 3888,
+        "sha256": "e5a21284d570e403778490ba719a2790b85d4970e8d828c07c0f424dd974a6e0"
+      }
+    ]
+  },
+  "grids": {
+    "compared": true,
+    "reference_run": "results/04_closure_20261201_local_v2",
+    "files": [
+      {
+        "file": "grid_w3_distance_m.tif",
+        "reference": "results/04_closure_20261201_local_v2/grid_w3_distance_m.tif",
+        "cells": 39227811,
+        "same_frame": true,
+        "differing_cells": 0,
+        "max_abs_difference": 0.0
+      },
+      {
+        "file": "grid_w3_island.tif",
+        "reference": "results/04_closure_20261201_local_v2/grid_w3_island.tif",
+        "cells": 39227811,
+        "same_frame": true,
+        "differing_cells": 0,
+        "max_abs_difference": 0.0
+      },
+      {
+        "file": "grid_w5_distance_m.tif",
+        "reference": "results/04_closure_20261201_local_v2/grid_w5_distance_m.tif",
+        "cells": 39227811,
+        "same_frame": true,
+        "differing_cells": 0,
+        "max_abs_difference": 0.0
+      },
+      {
+        "file": "grid_w5_island.tif",
+        "reference": "results/04_closure_20261201_local_v2/grid_w5_island.tif",
+        "cells": 39227811,
+        "same_frame": true,
+        "differing_cells": 0,
+        "max_abs_difference": 0.0
+      }
+    ]
+  },
+  "pooled_threshold_mask": {
+    "w3": {
+      "d_star_m": 63.87663650512695,
+      "cells_differing_from_threshold_mask": 0
+    },
+    "w5": {
+      "d_star_m": 82.2611083984375,
+      "cells_differing_from_threshold_mask": 0
+    }
+  },
+  "supply_bank_km": {
+    "w3": {
+      "pieces_x_step_km": 191.7305,
+      "polyline_km": 181.67194881904788
+    },
+    "w5": {
+      "pieces_x_step_km": 149.9005,
+      "polyline_km": 142.3337170105651
+    }
+  },
+  "guard": {
+    "inputs": {
+      "geometry": {
+        "path": "results/01_geometry_review/derived_geometry.gpkg",
+        "bytes": 18878464,
+        "sha256": "eeb73943233dcb8d71e430aef4771a2e5027e03cba99477d416ebf2497c32325",
+        "layer": "full_union"
+      },
+      "boundaries": {
+        "path": "results/04_boundaries_20261201_local/boundaries.gpkg",
+        "bytes": 7254016,
+        "sha256": "ce4c19bb08d10813900ebf304bf9690756f4795749fe69f1fe0b8ca31c8f0c42"
+      }
+    },
+    "code": [
+      {
+        "path": "SiltShuffle_stage05/bookkeeping.py",
+        "bytes": 11104,
+        "sha256": "ba2b6d05cd78de98e91c8b3cfdb9f3aad85c7720194e73ef926023f877ffad82"
+      },
+      {
+        "path": "SiltShuffle_stage03/width_pruning.py",
+        "bytes": 9318,
+        "sha256": "bcf5c41a0e1f986c98adaf91aefb25a9b3b50bb625789313ecb3796c0b64bd96"
+      },
+      {
+        "path": "SiltShuffle_stage04/closure_per_island.py",
+        "bytes": 21193,
+        "sha256": "fb744791cb99d625332a2aacefe9d3d6441883c8dfafb1296e0753bc10888b26"
+      },
+      {
+        "path": "SiltShuffle_stage04/make_boundaries.py",
+        "bytes": 16726,
+        "sha256": "f4d0eb6f4b90d3002aba9c95884e218f87b36202d761138a0b10cde1ebd32e3b"
+      }
+    ]
+  },
+  "check_code": [
+    {
+      "path": "SiltShuffle_stage05/check_stage04.py",
+      "bytes": 9707,
+      "sha256": "4b85287c98914411a27317f9380183a87fad2b06c5b8c1aaccc483b12914d46d"
+    },
+    {
+      "path": "SiltShuffle_stage04/compare_runs.py",
+      "bytes": 3126,
+      "sha256": "08bff858fdea1fc14fdb8becbc115c06d4afcd1fc5ad153e47a9c8342d820312"
+    }
+  ],
+  "environment": {
+    "python": "3.12.7",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "shapely": "2.2.0",
+    "rasterio": "1.5.2",
+    "fiona": "1.10.1",
+    "pyproj": "3.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "runtime_s": 552.9
+}

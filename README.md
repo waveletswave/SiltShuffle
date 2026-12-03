@@ -33,18 +33,29 @@ Inlet–Winyah Bay, South Carolina).
   mean distance to supply rises from 78 to 95 m, and low supply consolidates into fewer
   patches (91 to 66 of at least 100 m²); see [the closure findings](reports/stage04_closure/findings.md).
   Run on geometry derived from the source shapefiles and reproduced independently.
+- **Stage 05** (2 December): supply decaying with absolute distance from the nearest
+  supply bank, q = exp(−d/L_D), with one deposition length for the marsh (Lester et al.,
+  preprint, eq. 7) and its basin length taken from the network as platform area per unit
+  length of supply bank (L = 82 m at 3 m, 105 m at 5 m). At w_s = 1.4 × 10⁻⁴ m/s low
+  supply (q < 0.1) covers 46.7 % of the platform at 3 m; at 5 m it covers 47.1 % if L_D
+  follows the network and 55.7 % if L_D keeps its 3 m value. Distance from supply is close
+  to exponentially distributed, so the maps resemble those of Stage 04 (same low-supply
+  label on 89 % of the platform) and differ by island size; see
+  [the deposition-length findings](reports/stage05_deposition_length/findings.md). The
+  Stage 05 bookkeeping first reproduced the Stage 04 tables and 1 m grids. Run on geometry
+  derived from the source shapefiles and reproduced independently.
 
-Open (1 December): whether supply decays as the per-island power law used so far
-(q = S^Λ, the two-dimensional form of the first-flood solution of Lester et al.,
-preprint) or exponentially with a deposition length L_D, and whether L_D is set per
-island or once for the whole marsh (decay with absolute distance). Vegetation
-associations have not been calculated.
+Open (2 December): how the basin length L of Lester et al. should be taken on a channel
+network (one value for the marsh from channel density, as in Stage 05, one per island, or
+the local distance from a bank to its divide); whether L_D follows the network when narrow
+channels are removed; and the channel concentration needed for absolute values.
+Vegetation associations have not been calculated.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `SiltShuffle_stage00/` – `SiltShuffle_stage04/` | Code for each stage with its run instructions and dependency ranges; synthetic tests for Stages 00–03 |
+| `SiltShuffle_stage00/` – `SiltShuffle_stage05/` | Code for each stage with its run instructions and dependency ranges; synthetic tests for Stages 00–03 and 05 |
 | `reports/` | Committed record of each stage: selected tables, figures, findings and provenance |
 | `scripts/` | Exploratory checks and the synthetic network model ([index](scripts/README.md)) |
 | `docs/` | Work plan of 5 November 2026 and an explainer notebook for S(d) (Chinese) |
@@ -60,10 +71,11 @@ folder under `results/`; selected outputs are copied to `reports/`.
 First verify channel banks and complete physical platform units, then calculate
 nearest-channel distance. For a fixed platform, the closure is
 `S(d) = A(distance > d) / A_platform` and `q = S(d)^Lambda`; Stage 04 applies it to
-each island. Predicted q is normalized suspended concentration under stated
-assumptions; it is not a measured deposition or accretion rate. Equal raster
-distances must receive equal S values. Vegetation work remains conditional on
-product metadata, overlap and usable elevation information.
+each island. Stage 05 replaces the per-island normalization with an exponential decay
+over absolute distance, `q = exp(-d / L_D)`. Predicted q is normalized suspended
+concentration under stated assumptions; it is not a measured deposition or accretion
+rate. Equal raster distances must receive equal S values. Vegetation work remains
+conditional on product metadata, overlap and usable elevation information.
 
 ## Run the audit (Stage 00)
 
@@ -82,7 +94,7 @@ snapshot retains selected relative-path metadata and findings, without the
 full embedded source XML or machine-specific absolute paths. It is not a
 byte-for-byte replacement for the original audit bundle.
 
-Later stages: `INSTALL_AND_RUN.txt` (Stages 01–03) or `README.md` (Stage 04) in
+Later stages: `INSTALL_AND_RUN.txt` (Stages 01–03) or `README.md` (Stages 04–05) in
 each stage folder.
 
 ## Tests
@@ -92,10 +104,13 @@ python -m unittest discover -s SiltShuffle_stage00 -p 'test_*.py' -v
 python -m unittest discover -s SiltShuffle_stage01 -p 'test_*.py' -v
 python -m unittest discover -s SiltShuffle_stage02 -p 'test_*.py' -v
 python -m unittest discover -s SiltShuffle_stage03 -p 'test_*.py' -v
+python -m unittest discover -s SiltShuffle_stage05 -p 'test_*.py' -v
 ```
 
 The 38 synthetic tests (8, 9, 10 and 11) passed on 1 December 2026 on macOS
 (Python 3.12) and Linux (Python 3.13). Test environments are recorded in
 `tested_environment.txt` where present, and the data-run environments in the
-reports' provenance files. Stage 04 has no synthetic tests yet; it is checked by an
-independent re-run (`SiltShuffle_stage04/compare_runs.py`, `build_report.py`).
+reports' provenance files. The 17 synthetic tests of Stage 05 passed on 2 December 2026
+in the same two environments. Stage 04 has no synthetic tests yet; it is checked by an
+independent re-run (`SiltShuffle_stage04/compare_runs.py`, `build_report.py`) and is
+recalculated by Stage 05 before it runs (`SiltShuffle_stage05/check_stage04.py`).
