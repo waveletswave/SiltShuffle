@@ -1,0 +1,145 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "One",
+    "area_km2": 1.964,
+    "source": "Site_Map.pdf (GeoPDF viewport foursites)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -79.2053182,
+       33.3005333
+      ],
+      [
+       -79.1998077,
+       33.3089301
+      ],
+      [
+       -79.1832228,
+       33.2996595
+      ],
+      [
+       -79.1893889,
+       33.2913062
+      ],
+      [
+       -79.2053182,
+       33.3005333
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Two",
+    "area_km2": 2.763,
+    "source": "Site_Map.pdf (GeoPDF viewport foursites)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -79.195183,
+       33.3237521
+      ],
+      [
+       -79.1754087,
+       33.314646
+      ],
+      [
+       -79.1823191,
+       33.3036137
+      ],
+      [
+       -79.2012606,
+       33.3135206
+      ],
+      [
+       -79.195183,
+       33.3237521
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Three",
+    "area_km2": 1.637,
+    "source": "Site_Map.pdf (GeoPDF viewport foursites)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -79.1757631,
+       33.3282234
+      ],
+      [
+       -79.1804055,
+       33.3200505
+      ],
+      [
+       -79.1964942,
+       33.327039
+      ],
+      [
+       -79.1913026,
+       33.3347226
+      ],
+      [
+       -79.1757631,
+       33.3282234
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Four",
+    "area_km2": 0.7743,
+    "source": "Site_Map.pdf (GeoPDF viewport foursites)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -79.1582923,
+       33.3651989
+      ],
+      [
+       -79.1582923,
+       33.359072
+      ],
+      [
+       -79.170536,
+       33.359072
+      ],
+      [
+       -79.170536,
+       33.3651989
+      ],
+      [
+       -79.1582923,
+       33.3651989
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
