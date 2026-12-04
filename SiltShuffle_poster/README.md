@@ -7,7 +7,7 @@ draft with that draft's Figure 7.
 
 Run from the repository root, in the environment of Stage 07 (`requirements.txt`):
 
-    python SiltShuffle_poster/make_poster_figures.py --png                      # all four figures
+    python SiltShuffle_poster/make_poster_figures.py --png                      # all five figures
     python SiltShuffle_poster/make_poster_figures.py --only fig4 --anchor B     # fig4 with anchor B
 
 The figures go to `results/poster_agu2026/`, which is not tracked:
@@ -18,7 +18,9 @@ The figures go to `results/poster_agu2026/`, which is not tracked:
 - `fig4_locations`: Locations 1 and 2 as the R_SLR = 4 mm/yr panels of the draft's Figure 7, with the slopes
   of A_inorg that C gives over each location. The model gives slope ratios only; anchor A centres each band on
   the draft's wedge, anchor B puts the median C on the draft's Fig. 5b line (`fig4_locations_anchorB`).
-- `box_stats.csv`: the numbers behind figs 3 and 4.
+- `fig5_distributions`: distributions of the distance to the nearest supply bank and of C in Locations 1 and 2,
+  with each location's own L and with one L for the whole marsh.
+- `box_stats.csv`: the numbers behind figs 3 to 5.
 
 The script reads the Stage 07 record run (`results/07_local_basin_length_20261203_local`), the geometry and
 boundaries of Stages 01 and 04, and the code of Stages 03 to 07, and stops if the supply-bank pieces or the

@@ -20,7 +20,8 @@ Nothing in the repository is changed.
     fig4_locations.pdf              Locations 1 and 2 in the manner of the draft's Figure 7: the slopes of A_inorg that
                                     C gives over each location (own L and single L) beside the draft's wedge
                                     (--anchor B writes fig4_locations_anchorB.pdf instead)
-    box_stats.csv                   the numbers behind figs 3 and 4
+    fig5_distributions.pdf          Locations 1 and 2: distributions of the distance d and of C (own L and single L)
+    box_stats.csv                   the numbers behind figs 3 to 5
 """
 from __future__ import annotations
 
@@ -693,6 +694,48 @@ def fig_locations(bs, draft, out, png, anchor='A'):
     save(fig, 'fig4_locations' if anchor == 'A' else 'fig4_locations_anchorB', out, png)
 
 
+def fig_distributions(bs, L0, lam, out, png):
+    """Locations 1 and 2, cumulative over the platform cells: a, distance d to the nearest supply bank, with each
+    location's own L and the single L marked; b, relative concentration C with the location's own L (solid) and with
+    the single L of the marsh (dashed)."""
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    qs = np.linspace(0, 100, 401)
+    dq = {n: np.percentile(bs[n]['d'], qs) for n in LOC}
+    FW, FH = 15.0, 5.5
+    fig = plt.figure(figsize=(FW, FH))
+    axA = fig.add_axes([1.95 / FW, 1.3 / FH, 5.2 / FW, 3.7 / FH])
+    axB = fig.add_axes([9.45 / FW, 1.3 / FH, 5.2 / FW, 3.7 / FH])
+    # a: distance to the nearest supply bank; triangles on the d axis at each location's own L and at the single L
+    for n, (num, col) in LOC.items():
+        axA.plot(dq[n], qs, color=col, lw=5.0, zorder=3)
+        axA.plot([bs[n]['r']['L_m']], [3.5], '^', ms=24, mfc=col, mec='white', mew=1.5, zorder=5, clip_on=False)
+    axA.plot([L0], [3.5], '^', ms=24, mfc='#8a8a8a', mec='white', mew=1.5, zorder=4, clip_on=False)
+    axA.set_xlim(0, 400); axA.set_ylim(0, 100); axA.set_xticks([0, 100, 200, 300, 400]); axA.set_yticks([0, 25, 50, 75, 100])
+    axA.set_xlabel('Distance $d$ (m)')
+    axA.set_ylabel('Platform\nwithin $d$ (%)')
+    axA.legend(handles=[Line2D([], [], color=LOC['One'][1], lw=5, label='Location 1'),
+                        Line2D([], [], color=LOC['Two'][1], lw=5, label='Location 2'),
+                        Line2D([], [], color=INK, ls='none', marker='^', ms=22, label='own $L$'),
+                        Line2D([], [], color='#8a8a8a', ls='none', marker='^', ms=22, label='single $L$')],
+               loc='lower right', bbox_to_anchor=(1.0, 0.1), frameon=False, fontsize=28, handlelength=1.6, labelspacing=0.25,
+               borderaxespad=0.1)
+    # b: C with the location's own L (solid) and with the single L (dashed); quantiles of C follow from those of d
+    for n, (num, col) in LOC.items():
+        for L, ls, lw in ((bs[n]['r']['L_m'], '-', 5.0), (L0, (0, (4, 2)), 3.5)):
+            axB.plot(np.exp(-lam * dq[n] / L), 100 - qs, color=col, lw=lw, ls=ls, zorder=3)
+    axB.set_xlim(0, 1); axB.set_ylim(0, 100); axB.set_xticks([0, 0.25, 0.5, 0.75, 1.0]); axB.set_yticks([0, 25, 50, 75, 100])
+    axB.set_xticklabels(['0', '0.25', '0.5', '0.75', '1'])
+    axB.set_xlabel('Relative concentration $C$')
+    axB.set_ylabel('Platform with\n$C$ or less (%)')
+    axB.legend(handles=[Line2D([], [], color=INK, lw=5, label='own $L$'),
+                        Line2D([], [], color=INK, lw=3.5, ls=(0, (4, 2)), label='single $L$')],
+               loc='lower right', frameon=False, fontsize=28, handlelength=1.8, labelspacing=0.25, borderaxespad=0.1)
+    for ax, let in ((axA, 'a'), (axB, 'b')):
+        ax.text(-0.33, 1.03, pl(let), transform=ax.transAxes, fontsize=40, fontweight='bold', va='bottom')
+    save(fig, 'fig5_distributions', out, png)
+
+
 def write_box_stats(bs, out):
     keys = list(next(iter(bs.values()))['r'].keys())
     with open(out / 'box_stats.csv', 'w', newline='') as fh:
@@ -711,7 +754,7 @@ def main():
     ap.add_argument('--out', default=str(OUT), help='folder for the PDF files')
     ap.add_argument('--png', action='store_true', help='also write a PNG copy of each figure at 300 dpi')
     ap.add_argument('--cm', action='store_true', help="use matplotlib's own Computer Modern (cmr10) even if Latin Modern is found")
-    ap.add_argument('--only', default='fig1,fig2,fig3,fig4', help='comma-separated figures to draw (default: all four)')
+    ap.add_argument('--only', default='fig1,fig2,fig3,fig4,fig5', help='comma-separated figures to draw (default: all five)')
     ap.add_argument('--anchor', choices=('A', 'B'), default='A',
                     help='fig4: A puts the centre of the model band on that of the Fig. 7 wedge, B the median C on the Fig. 5b line')
     a = ap.parse_args()
@@ -747,6 +790,8 @@ def main():
         fig_concentration_maps(st, grids, transform, boxes, bs, L0, lam, out, a.png)
     if 'fig4' in want:
         fig_locations(bs, load_draft(), out, a.png, a.anchor)
+    if 'fig5' in want:
+        fig_distributions(bs, L0, lam, out, a.png)
     log(f'done: {", ".join(sorted(want))} in {out}')
 
 
