@@ -669,7 +669,7 @@ def fig_locations(bs, draft, out, png, anchor='A'):
         ax.set_yticks([0, 1, 2, 3, 4, 5])
         ax.text(0.97, 0.975, 'Location %s' % num, transform=ax.transAxes, ha='right', va='top', fontsize=32, fontweight='bold',
                 color=col)
-        ax.text(0.97, 0.875, 'Slope ratio: wedge %.1f' % (s_st / s_sh), transform=ax.transAxes, ha='right', va='top',
+        ax.text(0.97, 0.875, 'Slope ratio: data %.1f' % (s_st / s_sh), transform=ax.transAxes, ha='right', va='top',
                 fontsize=28, color=GREY)
         ax.text(0.97, 0.79, 'own $L$ %.1f, single $L$ %.1f' % (r['C_p75_over_p25_own'], r['C_p75_over_p25_single']),
                 transform=ax.transAxes, ha='right', va='top', fontsize=28, color=INK)
@@ -685,7 +685,7 @@ def fig_locations(bs, draft, out, png, anchor='A'):
                tuple(Patch(fc=c, alpha=0.6, ec='none') for c in cols),
                tuple(Patch(fc=c, alpha=0.22, ec='none') for c in cols),
                tuple(Line2D([], [], color=darker(c), lw=3.5, ls=(0, (4, 2))) for c in cols)]
-    labels = ['Draft Fig. 7 wedge', 'Draft $A_{org}$ (size: share of $D$)', 'Draft Fig. 5b line',
+    labels = ['Slopes for common depths', '$A_{org}(D)$, size: share of depths', 'Slope for the modal depth',
               tx('Model, own $L$: $C_{25}$–$C_{75}$'), tx('Model, own $L$: $C_{10}$–$C_{90}$'), 'Model, single $L$: dashed edges']
     fig.legend(handles=handles, labels=labels, loc='upper center', bbox_to_anchor=((AX0 + AW + GAP / 2) / FW, (AY - 1.6) / FH),
                ncol=2, frameon=False, fontsize=28, handlelength=2.2, handleheight=0.9, labelspacing=0.3, columnspacing=1.5,
