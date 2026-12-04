@@ -13,14 +13,15 @@ draft's Figures 7 and 5b as digitized (draft_digitized/draft_fig7_aorg_digitized
 draft_fig7_wedges_digitized.csv, draft_fig5b_digitized.csv).
 Nothing in the repository is changed.
 
-    fig1_study_area.pdf             analysed platform, supply banks, banks that are not supply, Locations 1 and 2
+    fig1_study_area.pdf             analysed platform, supply banks, banks that are not supply, Locations 1 and 2, with
+                                    latitude and longitude on the frame
     fig2_method.pdf                 distance d over the marsh, A and P_w in a zoom window, the decay law, the numbers
     fig3_concentration_maps.pdf     C with one basin length for the marsh, and in Locations 1 and 2 with each
                                     location's own basin length A/P_w
-    fig4_locations.pdf              Locations 1 and 2 in the manner of the draft's Figure 7: the slopes of A_inorg that
-                                    C gives over each location (own L and single L) beside the draft's wedge
-                                    (--anchor B writes fig4_locations_anchorB.pdf instead)
-    fig5_distributions.pdf          Locations 1 and 2: distributions of the distance d and of C (own L and single L)
+    fig4_locations.pdf              Locations 1 and 2: a, distributions of C (own L and single L); b, c, in the manner
+                                    of the draft's Figure 7, the slopes of A_inorg that C gives over each location
+                                    beside the draft's wedge (--anchor B writes fig4_locations_anchorB.pdf instead)
+    fig5_distributions.pdf          only with --only fig5, not on the poster: distributions of the distance d and of C
     box_stats.csv                   the numbers behind figs 3 to 5
 """
 from __future__ import annotations
@@ -45,15 +46,19 @@ OUT = ROOT / 'results' / 'poster_agu2026'
 BOXES = HERE / 'remote_sensing_boxes.geojson'
 DIGITIZED = HERE / 'draft_digitized'
 
-W_M = 3.0
-# Locations 1 and 2 of the Murray et al. draft, with the fill colours of its site map
-LOC = {'One': ('1', '#4b4fc0'), 'Two': ('2', '#2ea2c9')}
+W_M = 3.0                                # the record run's 3 m network of supply banks (bookkeeping.prepare_width)
 # Apex of the draft's A_inorg lines in Figures 5b and 7: D at MHHW (m) and R_SLR (mm/yr); the draft's figures as digitized
 # on 3 December 2026 are read from DIGITIZED (load_draft)
 F7_APEX = (-0.35, 4.0)
 WINDOW = (5760, 3200, 480, 640)          # 1 m grid: first row, first column, rows, columns of the zoom window
-INK, GREY = '#1a1a1a', '#444444'
-SINGLE, LOCAL, DISC = '#1c5cab', '#e56635', '#8a8880'
+
+# colours
+INK, GREY = '#1a1a1a', '#444444'         # text and lines; secondary text
+SINGLE = '#1c5cab'                       # the single L of the whole marsh
+# Locations 1 and 2 of the Murray et al. draft: red and orange, which stand apart from the viridis and Blues map colours
+LOC = {'One': ('1', '#e31a1c'), 'Two': ('2', '#ff8c00')}
+MARSH, OTHER = '#b9d5ac', '#dcdcdc'      # analysed platform, other mapped marsh
+ROAD, UPLAND = '#4d4d4d', '#9a9a9a'      # fig1: greys, so that they do not compete with the colours of the locations
 FALLBACK = False
 T0 = time.time()
 
@@ -115,7 +120,8 @@ def style(font):
 
 
 def save(fig, name, out, png):
-    """PDF (fonts embedded as Type 42; Type 3 where this matplotlib cannot embed the font), optional PNG."""
+    """PDF, and a PNG at 300 dpi if asked. Fonts are embedded as style() sets them (Type 3 for OpenType fonts such as
+    Latin Modern, Type 42 otherwise); if Type 42 fails, Type 3."""
     import matplotlib.pyplot as plt
     path = out / f'{name}.pdf'
     try:
@@ -303,6 +309,35 @@ def map_axes(ax, ext, frame=False):
         sp.set_visible(frame); sp.set_linewidth(1.5); sp.set_color(INK)
 
 
+def shade(c, f):
+    """Colour c with its RGB values scaled by f (f < 1 darkens)."""
+    from matplotlib.colors import to_rgb
+    return tuple(f * v for v in to_rgb(c))
+
+
+def loc_text(name):
+    """Text colour of a location: its colour a little darker, so that orange text stays legible on white."""
+    return shade(LOC[name][1], 0.85)
+
+
+def cased(lw):
+    """Path effects for a location outline on a map: a thin dark edge on each side, so that the outline stands out on
+    any map colour."""
+    import matplotlib.patheffects as pe
+    return [pe.Stroke(linewidth=lw + 2.0, foreground=INK), pe.Normal()]
+
+
+def box_outlines(ax, boxes, lw, size, label=True):
+    """Outlines of Locations 1 and 2, each labelled beside its westernmost corner."""
+    for name, (num, col) in LOC.items():
+        ax.add_patch(geom_patch(boxes[name], fill=False, ec=col, lw=lw, zorder=6, path_effects=cased(lw)))
+        if label:
+            xy = np.asarray(boxes[name].exterior.coords)[:-1]
+            k = int(np.argmin(xy[:, 0]))
+            ax.text(xy[k, 0] - 80, xy[k, 1], num, color=loc_text(name), fontsize=size, fontweight='bold', ha='right',
+                    va='center', zorder=7, bbox=dict(fc='white', ec='none', pad=1.0, alpha=0.85))
+
+
 # ---------------------------------------------------------------- figures
 
 def fig_study_area(st, grids, view, boxes, out, png):
@@ -329,28 +364,36 @@ def fig_study_area(st, grids, view, boxes, out, png):
     mid, tan, half = st['mid'], st['tan'], st['half']
     sup_all = np.stack([mid - half[:, None] * tan, mid + half[:, None] * tan], axis=1)
     ext = view.ext
-    MARSH, OTHER = '#b9d5ac', '#dcdcdc'
-    FW, FH = 8.6, 5.5
+    ML, MB, MH = 0.75, 0.7, 5.3                         # room on the left and below for latitude and longitude
+    MW = MH * (ext[1] - ext[0]) / (ext[3] - ext[2])
+    FW, FH = 8.55 + ML, MB + MH + 0.1
     fig = plt.figure(figsize=(FW, FH))
-    MH = 5.3; MW = MH * (ext[1] - ext[0]) / (ext[3] - ext[2])
-    ax = fig.add_axes([0.05 / FW, 0.1 / FH, MW / FW, MH / FH])
+    ax = fig.add_axes([ML / FW, MB / FH, MW / FW, MH / FH])
     ax.add_patch(geom_patch(fu.difference(dm), fc=OTHER, ec='none', zorder=1, rasterized=True))
     ax.imshow(np.ma.masked_where(plat2 == 0, plat2), cmap=ListedColormap([MARSH]), interpolation='nearest', extent=ext, zorder=2)
     ax.add_collection(LineCollection(sup_all, colors='#1d3b66', linewidths=0.5, zorder=3, rasterized=True))
-    ax.add_patch(geom_patch(upland, fc='#8c510a', ec='#8c510a', lw=3.0, zorder=4, rasterized=True))
-    ax.add_patch(geom_patch(road, fc='#c0392b', ec='#c0392b', lw=3.5, zorder=4, rasterized=True))
+    ax.add_patch(geom_patch(upland, fc=UPLAND, ec=UPLAND, lw=3.0, zorder=4, rasterized=True))
+    ax.add_patch(geom_patch(road, fc=ROAD, ec=ROAD, lw=3.5, zorder=4, rasterized=True))
     ax.add_patch(Rectangle((view.X0, view.YB), view.X1 - view.X0, view.YT - view.YB, fill=False, lw=2.5, ec=INK, zorder=5))
-    for name, (num, col) in LOC.items():
-        ax.add_patch(geom_patch(boxes[name], fill=False, ec=col, lw=4.0, zorder=6))
-        xy = np.asarray(boxes[name].exterior.coords)[:-1]
-        k = int(np.argmin(xy[:, 0]))                                   # label beside the westernmost corner
-        ax.text(xy[k, 0] - 80, xy[k, 1], num, color=col, fontsize=32, fontweight='bold', ha='right', va='center', zorder=7,
-                bbox=dict(fc='white', ec='none', pad=1.0, alpha=0.85))
+    box_outlines(ax, boxes, 4.0, 32)
     map_axes(ax, ext, frame=True)
+    # latitude and longitude where the parallels and meridians cross the frame; the map stays in UTM 17N, where
+    # meridians are not parallel to the frame
+    to_ll = Transformer.from_crs('EPSG:32617', 'EPSG:4326', always_xy=True)
+    xs, ys = np.linspace(ext[0], ext[1], 2001), np.linspace(ext[2], ext[3], 2001)
+    lon_b = to_ll.transform(xs, np.full_like(xs, ext[2]))[0]           # along the bottom edge
+    lat_l = to_ll.transform(np.full_like(ys, ext[0]), ys)[1]           # along the left edge
+    step = 0.02
+    lons = np.arange(np.ceil(lon_b.min() / step - 1e-9) * step, lon_b.max(), step)
+    lats = np.arange(np.ceil(lat_l.min() / step - 1e-9) * step, lat_l.max(), step)
+    every_other = lambda vals, fmt: [tx(fmt % v) if k % 2 == 0 else '' for k, v in enumerate(vals)]   # labels need room
+    ax.set_xticks(np.interp(lons, lon_b, xs)); ax.set_xticklabels(every_other(-lons, '%.2f° W'))
+    ax.set_yticks(np.interp(lats, lat_l, ys)); ax.set_yticklabels(every_other(lats, '%.2f° N'), rotation=90, va='center')
     scale_bar(ax, ext[0] + 250, ext[2] + 300, 1000, '1 km')
     north_arrow(ax, ext[1] - 380, ext[2] + 1300, ext[2] + 2100)
     fb = fu.bounds; iw = 0.92; ih = iw * (fb[3] - fb[1]) / (fb[2] - fb[0])
-    axi = fig.add_axes([(MW + 0.35) / FW, (FH - 0.12 - ih) / FH, iw / FW, ih / FH])
+    XR = ML + MW + 0.3                                    # left edge of the inset, the place name and the legend
+    axi = fig.add_axes([XR / FW, (FH - 0.12 - ih) / FH, iw / FW, ih / FH])
     axi.add_patch(geom_patch(fu, fc=OTHER, ec='#888888', lw=0.5, rasterized=True))
     axi.add_patch(geom_patch(dm, fc=MARSH, ec='none', rasterized=True))
     axi.add_patch(Rectangle((ext[0], ext[2]), ext[1] - ext[0], ext[3] - ext[2], fill=False, lw=1.6, ec=INK))
@@ -358,15 +401,15 @@ def fig_study_area(st, grids, view, boxes, out, png):
     axi.set_xticks([]); axi.set_yticks([])
     for sp in axi.spines.values():
         sp.set_visible(True); sp.set_linewidth(1.2); sp.set_color('#777777')
-    fig.text((MW + 0.35 + iw + 0.2) / FW, (FH - 0.15) / FH, tx('North Inlet,\nSouth Carolina\n%.2f° N, %.2f° W' % (lat, -lon)),
+    fig.text((XR + iw + 0.2) / FW, (FH - 0.15) / FH, tx('North Inlet,\nSouth Carolina\n%.2f° N, %.2f° W' % (lat, -lon)),
              fontsize=28, ha='left', va='top', color=INK, linespacing=1.15)
     handles = [Patch(fc=MARSH, ec='none', label='Analysed platform'), Patch(fc=OTHER, ec='none', label='Other mapped marsh'),
                Line2D([], [], color='#1d3b66', lw=2.0, label='Supply bank (3 m)'),
-               Line2D([], [], color='#c0392b', lw=3.5, label='Road, bridge'),
-               Line2D([], [], color='#8c510a', lw=3.0, label='Upland edge'),
-               tuple(Line2D([], [], color=col, lw=4.0) for _, col in LOC.values())]
+               Line2D([], [], color=ROAD, lw=3.5, label='Road, bridge'),
+               Line2D([], [], color=UPLAND, lw=3.0, label='Upland edge'),
+               tuple(Line2D([], [], color=col, lw=4.0, path_effects=cased(4.0)) for _, col in LOC.values())]
     labels = [h.get_label() for h in handles[:-1]] + ['Locations 1, 2']
-    fig.legend(handles=handles, labels=labels, loc='lower left', bbox_to_anchor=((MW + 0.35 + iw + 0.15) / FW, 0.08 / FH),
+    fig.legend(handles=handles, labels=labels, loc='lower left', bbox_to_anchor=((XR + iw + 0.15) / FW, (MB - 0.02) / FH),
                frameon=False, fontsize=28, handlelength=1.4, handleheight=0.9, labelspacing=0.25, borderaxespad=0,
                handler_map={tuple: HandlerTuple(ndivide=None, pad=0.3)})
     save(fig, 'fig1_study_area', out, png)
@@ -388,7 +431,6 @@ def fig_method(st, grids, view, boxes, bs, L0, lam, summary, out, png):
     plat = grids['ray_end'] > 0
     D_EDGES = [0, 25, 50, L0, 150, 1e9]
     DCOL = ['#deebf7', '#9ecae1', '#6baed6', '#2171b5', '#08306b', '#ffffff']
-    MARSH = '#b9d5ac'
     dcls2 = np.ascontiguousarray(classes(dist1, D_EDGES, plat)[::2, ::2])
     # the worked cell: in the zoom window, about 50 m from its nearest supply bank, cell and foot in the middle of the window
     sub_o, sub_d = view.win(orig1), view.win(dist1)
@@ -409,9 +451,9 @@ def fig_method(st, grids, view, boxes, bs, L0, lam, summary, out, png):
     log('method: worked cell at (%d, %d), d %.1f m, %s' % (rr[i], cc[i], d_i, ('in Location ' + LOC[in_loc[0]][0]) if in_loc
                                                             else 'outside Locations 1 and 2'))
     ext = view.ext
-    FW, FH = 30.0, 15.0
+    FW, FH = 30.0, 15.5
     fig = plt.figure(figsize=(FW, FH))
-    TB, TH = 5.0, 9.4
+    TB, TH = 5.5, 9.4                                   # bottom and height of the row of panels (in)
     MW = TH * (ext[1] - ext[0]) / (ext[3] - ext[2]); ZW = TH * view.wx / view.wy
     axa = fig.add_axes([0.4 / FW, TB / FH, MW / FW, TH / FH])
     XBZ = 0.4 + MW + 4.0
@@ -420,12 +462,7 @@ def fig_method(st, grids, view, boxes, bs, L0, lam, summary, out, png):
     axc = fig.add_axes([XC / FW, (TB + 1.25) / FH, (FW - XC - 0.35) / FW, (TH - 1.6) / FH])
     # a: distance classes over the marsh, Locations 1 and 2, the zoom window
     axa.imshow(dcls2, cmap=ListedColormap(DCOL), norm=BoundaryNorm(np.arange(-0.5, 6), 6), interpolation='nearest', extent=ext)
-    for name, (num, col) in LOC.items():
-        axa.add_patch(geom_patch(boxes[name], fill=False, ec=col, lw=3.5, zorder=6))
-        xy = np.asarray(boxes[name].exterior.coords)[:-1]
-        k = int(np.argmin(xy[:, 0]))
-        axa.text(xy[k, 0] - 80, xy[k, 1], num, color=col, fontsize=34, fontweight='bold', ha='right', va='center', zorder=7,
-                 bbox=dict(fc='white', ec='none', pad=1.0, alpha=0.85))
+    box_outlines(axa, boxes, 3.5, 34)
     axa.add_patch(Rectangle((view.X0, view.YB), view.X1 - view.X0, view.YT - view.YB, fill=False, lw=3, ec=INK, zorder=8))
     map_axes(axa, ext)
     scale_bar(axa, ext[0] + 250, ext[2] + 300, 1000, '1 km', size=30)
@@ -437,7 +474,7 @@ def fig_method(st, grids, view, boxes, bs, L0, lam, summary, out, png):
     # b: the zoom window: platform cells (A), supply banks (P_w), other edges, the worked cell and its d
     vw = view.win(valid)
     axb.imshow(np.ma.masked_where(~vw, vw), cmap=ListedColormap([MARSH]), interpolation='nearest', extent=view.wext)
-    axb.add_patch(geom_patch(boxes['One'], fill=False, ec=LOC['One'][1], lw=4.5, zorder=4))
+    axb.add_patch(geom_patch(boxes['One'], fill=False, ec=LOC['One'][1], lw=4.5, zorder=4, path_effects=cased(4.5)))
     axb.add_collection(LineCollection(view.oth_seg, colors='#9b9b9b', linewidths=1.8))
     axb.add_collection(LineCollection(view.sup_seg, colors='#111111', linewidths=2.8))
     axb.plot([fx[i], px[i]], [fy[i], py[i]], color=INK, lw=5.0, solid_capstyle='round', zorder=5)
@@ -455,13 +492,16 @@ def fig_method(st, grids, view, boxes, bs, L0, lam, summary, out, png):
              zorder=9, bbox=dict(fc='white', ec='none', pad=1.0, alpha=0.9))
     scale_bar(axb, view.X1 - 125, view.YB + 25, 100, '100 m', size=30, box=(12, 66))
     map_axes(axb, view.wext, frame=True)
-    h2 = [Patch(fc=MARSH, ec='none', label='Platform cells (area $A$)'), Line2D([], [], color='#111111', lw=3.0, label='Supply banks (length $P_w$)'),
+    # legend of b, exactly as wide as b: two columns filled top to bottom, so that the rows read A and P_w, the other
+    # edges, then the cell and its nearest supply-bank point
+    h2 = [Patch(fc=MARSH, ec='none', label='Platform cells (area $A$)'),
           Line2D([], [], color='#9b9b9b', lw=2.2, label='Other platform edge'),
           Line2D([], [], color='none', marker='o', ms=22, mfc='white', mec=INK, mew=3.2, label='Cell'),
-          Line2D([], [], color='none', marker='o', ms=14, mfc=INK, mec='white', label='Nearest supply-bank point'),
-          Line2D([], [], color=LOC['One'][1], lw=4.5, label='Edge of Location 1')]
-    fig.legend(handles=h2, loc='upper center', bbox_to_anchor=((XBZ + ZW / 2) / FW, (TB - 0.15) / FH), ncol=3, frameon=False,
-               fontsize=30, handlelength=1.5, columnspacing=1.6, labelspacing=0.3, borderaxespad=0)
+          Line2D([], [], color='#111111', lw=3.0, label='Supply banks (length $P_w$)'),
+          Line2D([], [], color=LOC['One'][1], lw=4.5, path_effects=cased(4.5), label='Edge of Location 1'),
+          Line2D([], [], color='none', marker='o', ms=14, mfc=INK, mec='white', label='Nearest supply-bank point')]
+    fig.legend(handles=h2, loc='upper left', bbox_to_anchor=(XBZ / FW, (TB - 0.25) / FH, ZW / FW, 0), mode='expand', ncol=2,
+               frameon=False, fontsize=28, handlelength=1.5, labelspacing=0.3, borderpad=0, borderaxespad=0)
     # c: decay law with the single L and with the own L of the two locations
     dd = np.linspace(0, 200, 401)
     curves = [('single $L$ = %.0f m' % L0, L0, SINGLE, '-')] + [('$L_%s$ = %.0f m' % (num, bs[n]['r']['L_m']), bs[n]['r']['L_m'], col, '-')
@@ -478,25 +518,26 @@ def fig_method(st, grids, view, boxes, bs, L0, lam, summary, out, png):
                 va='top' if ax is not axc else 'bottom', fontsize=48, fontweight='bold', color=INK, zorder=10, **kw)
     # below: the numbers, step by step
     A_km2 = pf['platform_ha'] / 100.0
-    lines = [(0.4, 3.75, 'Basin length $L = A/P_w$', 36, INK),
-             (0.4, 2.85, 'Whole marsh: $A$ = %.2f km$^2$ (%d islands), $P_w$ = %.2f km, $L$ = %.0f m'
+    Y0 = 3.35                                            # top of the first row of numbers (in)
+    lines = [(0.4, Y0, 'Basin length $L = A/P_w$', 36, INK),
+             (0.4, Y0 - 0.9, 'Whole marsh: $A$ = %.2f km$^2$ (%d islands), $P_w$ = %.2f km, $L$ = %.0f m'
               % (A_km2, pf['islands'], pf['supply_bank_km_polyline'], L0), 32, SINGLE)]
     for k, (n, (num, col)) in enumerate(LOC.items()):
         r = bs[n]['r']
-        lines.append((0.4, 2.05 - 0.8 * k, 'Location %s: $A$ = %.2f km$^2$, $P_w$ = %.1f km, $L_%s$ = %.0f m'
-                      % (num, r['platform_km2'], r['supply_bank_km'], num, r['L_m']), 32, col))
+        lines.append((0.4, Y0 - 1.7 - 0.8 * k, 'Location %s: $A$ = %.2f km$^2$, $P_w$ = %.1f km, $L_%s$ = %.0f m'
+                      % (num, r['platform_km2'], r['supply_bank_km'], num, r['L_m']), 32, loc_text(n)))
     X2 = 14.9
-    lines += [(X2, 3.75, 'Decay law (Duran Vinent et al., 2021)', 36, INK),
-              (X2, 2.95, r'$C = \Phi/\Phi_0 = \exp\!\left(-\Lambda\, d\, /\, L\right)$', 44, INK),
-              (X2, 1.75, r'$\Lambda = w_s T/(\beta\delta)$ = %.2f' % lam, 32, INK),
-              (X2, 1.0, r'$w_s$ = 10$^{-4}$ m s$^{-1}$, $T$ = %s s, $\beta$ = %g, $\delta$ = %g m'
+    lines += [(X2, Y0, 'Decay law (Duran Vinent et al., 2021)', 36, INK),
+              (X2, Y0 - 0.8, r'$C = \Phi/\Phi_0 = \exp\!\left(-\Lambda\, d\, /\, L\right)$', 44, INK),
+              (X2, Y0 - 2.0, r'$\Lambda = w_s T/(\beta\delta)$ = %.2f' % lam, 32, INK),
+              (X2, Y0 - 2.75, r'$w_s$ = 10$^{-4}$ m s$^{-1}$, $T$ = %s s, $\beta$ = %g, $\delta$ = %g m'
                % (format(int(se['tide_s']), ','), se['beta'], se['delta_m']), 30, GREY)]
     X3 = 24.6
     where = ('in Location %s' % LOC[in_loc[0]][0]) if in_loc else 'outside Locations 1 and 2'
-    lines += [(X3, 3.75, 'Cell in b, %s:' % where, 36, INK), (X3, 2.95, '$d$ = %.0f m' % d_i, 36, INK)]
-    shown_L = [curves[0]] + [cv for cv, n in zip(curves[1:], LOC) if n in in_loc]
-    for k, (lab, L, col, ls) in enumerate(shown_L):
-        lines.append((X3, 2.15 - 0.72 * k, '%s: $C$ = %.2f' % (lab, np.exp(-lam * d_i / L)), 32, col))
+    lines += [(X3, Y0, 'Cell in b, %s:' % where, 36, INK), (X3, Y0 - 0.8, '$d$ = %.0f m' % d_i, 36, INK)]
+    shown_L = [(curves[0], SINGLE)] + [(cv, loc_text(n)) for cv, n in zip(curves[1:], LOC) if n in in_loc]
+    for k, ((lab, L, col, ls), tcol) in enumerate(shown_L):
+        lines.append((X3, Y0 - 1.6 - 0.72 * k, '%s: $C$ = %.2f' % (lab, np.exp(-lam * d_i / L)), 32, tcol))
     for x, y, s, size, col in lines:
         fig.text(x / FW, y / FH, s, fontsize=size, ha='left', va='top', color=col)
     save(fig, 'fig2_method', out, png)
@@ -541,12 +582,7 @@ def fig_concentration_maps(st, grids, transform, boxes, bs, L0, lam, out, png):
     axc = fig.add_axes([XB / FW, MB / FH, PW / FW, PH / FH])
     axa.imshow(cls_a, cmap=cmap6, norm=norm6, interpolation='nearest', extent=ext)
     map_axes(axa, ext)
-    for name, (num, col) in LOC.items():
-        axa.add_patch(geom_patch(boxes[name], fill=False, ec=col, lw=3.5, zorder=6))
-        xy = np.asarray(boxes[name].exterior.coords)[:-1]
-        k = int(np.argmin(xy[:, 0]))
-        axa.text(xy[k, 0] - 80, xy[k, 1], num, color=col, fontsize=32, fontweight='bold', ha='right', va='center', zorder=7,
-                 bbox=dict(fc='white', ec='none', pad=1.0, alpha=0.85))
+    box_outlines(axa, boxes, 3.5, 32)
     axa.text(-0.02, 1.0 + 1.3 / MH, pl('a'), transform=axa.transAxes, ha='left', va='top', fontsize=40, fontweight='bold', color=INK)
     axa.text(0.12, 1.0 + 1.3 / MH, 'Single $L$ = %.0f m' % L0, transform=axa.transAxes, ha='left', va='top', fontsize=32, color=INK)
     axa.text(0.12, 1.0 + 0.72 / MH, 'one $L$ for the whole marsh', transform=axa.transAxes, ha='left', va='top', fontsize=28,
@@ -559,11 +595,12 @@ def fig_concentration_maps(st, grids, transform, boxes, bs, L0, lam, out, png):
         k, wext = win[name]
         num, col = LOC[name]; r = bs[name]['r']
         ax.imshow(k, cmap=cmap6, norm=norm6, interpolation='nearest', extent=wext)
-        ax.add_patch(geom_patch(boxes[name], fill=False, ec=col, lw=3.5, zorder=6))
+        ax.add_patch(geom_patch(boxes[name], fill=False, ec=col, lw=3.5, zorder=6, path_effects=cased(3.5)))
         map_axes(ax, wext)
         ax.text(-0.02, 1.0, pl(let), transform=ax.transAxes, ha='left', va='top', fontsize=40, fontweight='bold', color=INK)
         tx0 = 1.04
-        ax.text(tx0, 0.96, 'Location %s' % num, transform=ax.transAxes, ha='left', va='top', fontsize=32, color=col, fontweight='bold')
+        ax.text(tx0, 0.96, 'Location %s' % num, transform=ax.transAxes, ha='left', va='top', fontsize=32, color=loc_text(name),
+                fontweight='bold')
         ax.text(tx0, 0.80, 'own $L$ = $A/P_w$', transform=ax.transAxes, ha='left', va='top', fontsize=28, color=INK)
         ax.text(tx0, 0.67, '= %.0f m' % r['L_m'], transform=ax.transAxes, ha='left', va='top', fontsize=28, color=INK)
         ax.text(tx0, 0.47, 'mean %.2f' % r['mean_C_own'], transform=ax.transAxes, ha='left', va='top', fontsize=28, color=INK)
@@ -608,15 +645,16 @@ def load_draft():
     return out
 
 
-def fig_locations(bs, draft, out, png, anchor='A'):
-    """Locations 1 and 2 drawn as the R_SLR = 4 mm/yr panels of the draft's Figure 7: lines R_SLR - A_inorg(D) run from the
-    apex with slopes proportional to C. Grey: the draft's A_org circles (size as drawn there, after the share of depths in
-    each bin), its wedge and its Fig. 5b line at the modal depth. Colour: the slopes that C over each location's platform
-    gives, C25 to C75 (dark) and C10 to C90 (light), with the location's own L (filled) and with the single L (dashed).
-    The model gives slope ratios only, so it needs an anchor: A puts the geometric centre of each C25-C75 band on that of
-    the wedge, B puts the median C on the Fig. 5b line."""
+def fig_locations(bs, L0, lam, draft, out, png, anchor='A'):
+    """a: cumulative distributions of C over the platform cells of Locations 1 and 2, with each location's own L (solid)
+    and with the single L of the marsh (dashed); the grey bands mark the 25 to 75 % and 10 to 90 % ranges, whose ends
+    give the model bands of b and c. b, c: Locations 1 and 2 drawn as the R_SLR = 4 mm/yr panels of the draft's Figure 7:
+    lines R_SLR - A_inorg(D) run from the apex with slopes proportional to C. Grey: the draft's A_org circles (size as
+    drawn there, after the share of depths in each bin), its wedge and its Fig. 5b line at the modal depth. Colour: the
+    slopes that C over each location's platform gives, C25 to C75 (dark) and C10 to C90 (light), with the location's own
+    L (filled) and with the single L (dashed). The model gives slope ratios only, so it needs an anchor: A puts the
+    geometric centre of each C25-C75 band on that of the wedge, B puts the median C on the Fig. 5b line."""
     import matplotlib.pyplot as plt
-    from matplotlib.colors import to_rgb
     from matplotlib.legend_handler import HandlerTuple
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch, Polygon
@@ -627,17 +665,38 @@ def fig_locations(bs, draft, out, png, anchor='A'):
     def line(s):
         return R0 - s * (dd - D0)
 
-    def darker(c, f=0.55):
-        return tuple(f * v for v in to_rgb(c))
-
     WEDGE_FILL, DRAFT = '#a8a8a8', '#666666'
     MS = 1.7                                             # marker size (pt) per pixel of circle diameter in the draft
-    FW, FH = 15.0, 10.0
-    AX0, AW, GAP, AY, AH = 1.95, 5.9, 0.5, 3.55, 5.9
+    FW = 15.0
+    AX0, AW, GAP = 1.95, 5.9, 0.5                        # columns: a above b on the left; the legend above c on the right
+    AY, AH = 1.55, 5.9                                   # b, c
+    DY, DH = 9.25, 3.6                                   # a
+    FH = DY + DH + 0.75
     fig = plt.figure(figsize=(FW, FH))
+    axd = fig.add_axes([AX0 / FW, DY / FH, AW / FW, DH / FH])
     axs = {'One': fig.add_axes([AX0 / FW, AY / FH, AW / FW, AH / FH]),
            'Two': fig.add_axes([(AX0 + AW + GAP) / FW, AY / FH, AW / FW, AH / FH])}
-    for (n, (num, col)), let in zip(LOC.items(), 'ab'):
+    # a: distributions of C (the quantiles of C follow from those of d); grey bands where the model bands of b and c end
+    axd.axhspan(10, 90, color='#000000', alpha=0.05, lw=0, zorder=0)
+    axd.axhspan(25, 75, color='#000000', alpha=0.07, lw=0, zorder=0)
+    qs = np.linspace(0, 100, 401)
+    for n, (num, col) in LOC.items():
+        dq = np.percentile(bs[n]['d'], qs)
+        for L, ls, lw in ((bs[n]['r']['L_m'], '-', 5.0), (L0, (0, (4, 2)), 3.5)):
+            axd.plot(np.exp(-lam * dq / L), 100 - qs, color=col, lw=lw, ls=ls, zorder=3)
+    axd.set_xlim(0, 1); axd.set_ylim(0, 100); axd.set_xticks([0, 0.25, 0.5, 0.75, 1.0]); axd.set_yticks([0, 25, 50, 75, 100])
+    axd.set_xticklabels(['0', '0.25', '0.5', '0.75', '1'])
+    axd.set_xlabel('Relative concentration $C$')
+    axd.set_ylabel('Platform with\n$C$ or less (%)')
+    # the locations named beside their curves: Location 1 above its single-L curve, the highest; Location 2 below its
+    # single-L curve, the lowest (places read off these curves)
+    for n, (x, y) in (('One', (0.03, 88)), ('Two', (0.42, 38))):
+        axd.text(x, y, 'Location %s' % LOC[n][0], color=loc_text(n), fontsize=28, ha='left', va='center', zorder=4)
+    axd.legend(handles=[Line2D([], [], color=INK, lw=5, label='own $L$'),
+                        Line2D([], [], color=INK, lw=3.5, ls=(0, (4, 2)), label='single $L$')],
+               loc='lower right', frameon=False, fontsize=28, handlelength=1.8, labelspacing=0.25, borderaxespad=0.1)
+    axd.text(-0.27, 1.01, pl('a'), transform=axd.transAxes, ha='left', va='bottom', fontsize=40, fontweight='bold', color=INK)
+    for (n, (num, col)), let in zip(LOC.items(), 'bc'):
         ax, r, g = axs[n], bs[n]['r'], draft[n]
         s_st, s_sh = g['s']
         s = {}
@@ -649,7 +708,7 @@ def fig_locations(bs, draft, out, png, anchor='A'):
             'single L, C25-C75 %.2f to %.2f, C10-C90 %.2f to %.2f (mm/yr)/m'
             % (num, anchor, s_sh, s_st, s['own'][25], s['own'][75], s['own'][10], s['own'][90],
                s['single'][25], s['single'][75], s['single'][10], s['single'][90]))
-        o, sg, dk = s['own'], s['single'], darker(col)
+        o, sg, dk = s['own'], s['single'], shade(col, 0.55)
         ax.fill_between(dd, line(o[10]), line(o[90]), color=col, alpha=0.22, lw=0, zorder=1)
         ax.fill_between(dd, line(o[25]), line(o[75]), color=col, alpha=0.6, lw=0, zorder=2)
         # the draft's wedge as it draws it: apex, the circle of the shallowest 10 % bin, the circles between, the circle of
@@ -669,7 +728,7 @@ def fig_locations(bs, draft, out, png, anchor='A'):
         ax.set_xticks([-0.3, 0, 0.3, 0.6, 0.9]); ax.set_xticklabels(['$-$0.3', '0', '0.3', '0.6', '0.9'])
         ax.set_yticks([0, 1, 2, 3, 4, 5])
         ax.text(0.97, 0.975, 'Location %s' % num, transform=ax.transAxes, ha='right', va='top', fontsize=32, fontweight='bold',
-                color=col)
+                color=loc_text(n))
         ax.text(0.97, 0.875, 'Slope ratio: data %.1f' % (s_st / s_sh), transform=ax.transAxes, ha='right', va='top',
                 fontsize=28, color=GREY)
         ax.text(0.97, 0.79, 'own $L$ %.1f, single $L$ %.1f' % (r['C_p75_over_p25_own'], r['C_p75_over_p25_single']),
@@ -685,12 +744,12 @@ def fig_locations(bs, draft, out, png, anchor='A'):
                Line2D([], [], color=INK, lw=2.2),
                tuple(Patch(fc=c, alpha=0.6, ec='none') for c in cols),
                tuple(Patch(fc=c, alpha=0.22, ec='none') for c in cols),
-               tuple(Line2D([], [], color=darker(c), lw=3.5, ls=(0, (4, 2))) for c in cols)]
+               tuple(Line2D([], [], color=shade(c, 0.55), lw=3.5, ls=(0, (4, 2))) for c in cols)]
     labels = ['Slopes for common depths', '$A_{org}(D)$, size: share of depths', 'Slope for the modal depth',
               tx('Model, own $L$: $C_{25}$–$C_{75}$'), tx('Model, own $L$: $C_{10}$–$C_{90}$'), 'Model, single $L$: dashed edges']
-    fig.legend(handles=handles, labels=labels, loc='upper center', bbox_to_anchor=((AX0 + AW + GAP / 2) / FW, (AY - 1.6) / FH),
-               ncol=2, frameon=False, fontsize=28, handlelength=2.2, handleheight=0.9, labelspacing=0.3, columnspacing=1.5,
-               borderaxespad=0, handler_map={tuple: HandlerTuple(ndivide=None, pad=0.2)})
+    fig.legend(handles=handles, labels=labels, loc='upper left', bbox_to_anchor=((AX0 + AW + GAP) / FW, (DY + DH) / FH),
+               ncol=1, frameon=False, fontsize=28, handlelength=2.2, handleheight=0.9, labelspacing=0.3, borderaxespad=0,
+               handler_map={tuple: HandlerTuple(ndivide=None, pad=0.2)})
     save(fig, 'fig4_locations' if anchor == 'A' else 'fig4_locations_anchorB', out, png)
 
 
@@ -754,7 +813,8 @@ def main():
     ap.add_argument('--out', default=str(OUT), help='folder for the PDF files')
     ap.add_argument('--png', action='store_true', help='also write a PNG copy of each figure at 300 dpi')
     ap.add_argument('--cm', action='store_true', help="use matplotlib's own Computer Modern (cmr10) even if Latin Modern is found")
-    ap.add_argument('--only', default='fig1,fig2,fig3,fig4,fig5', help='comma-separated figures to draw (default: all five)')
+    ap.add_argument('--only', default='fig1,fig2,fig3,fig4',
+                    help='comma-separated figures to draw (default: the four poster figures; fig5 is drawn only when named)')
     ap.add_argument('--anchor', choices=('A', 'B'), default='A',
                     help='fig4: A puts the centre of the model band on that of the Fig. 7 wedge, B the median C on the Fig. 5b line')
     a = ap.parse_args()
@@ -789,7 +849,7 @@ def main():
     if 'fig3' in want:
         fig_concentration_maps(st, grids, transform, boxes, bs, L0, lam, out, a.png)
     if 'fig4' in want:
-        fig_locations(bs, load_draft(), out, a.png, a.anchor)
+        fig_locations(bs, L0, lam, load_draft(), out, a.png, a.anchor)
     if 'fig5' in want:
         fig_distributions(bs, L0, lam, out, a.png)
     log(f'done: {", ".join(sorted(want))} in {out}')
