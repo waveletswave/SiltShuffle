@@ -27,3 +27,6 @@ __pycache__/
 ._*
 .env
 .env.*
+
+# Values digitized from the unpublished Murray et al. draft, kept out of this public repository
+/SiltShuffle_poster/draft_digitized/
